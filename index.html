@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подготовка к собеседованию — ЦИАН</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #e2ddd5;
+    --text: #1a1714;
+    --text2: #5a5550;
+    --accent: #e84b3a;
+    --accent2: #ff6b54;
+    --accent-light: #fff0ee;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --yellow: #d97706;
+    --yellow-light: #fffbeb;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --nav-h: 60px;
+  }
+  [data-theme="dark"] {
+    --bg: #12110e;
+    --surface: #1e1c18;
+    --surface2: #262420;
+    --border: #2e2c28;
+    --text: #f0ede6;
+    --text2: #9a9590;
+    --accent: #ff6b54;
+    --accent2: #ff8c77;
+    --accent-light: #2a1610;
+    --blue: #60a5fa;
+    --blue-light: #0f1f3d;
+    --green: #4ade80;
+    --green-light: #052e16;
+    --yellow: #fbbf24;
+    --yellow-light: #1c1400;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Golos Text', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* NAV */
+  .topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .topnav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .topnav-logo span { color: var(--text2); font-weight: 400; }
+  .nav-controls { display: flex; align-items: center; gap: 12px; }
+  .theme-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px;
+    font-family: 'Golos Text', sans-serif; font-size: 13px;
+    color: var(--text2); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+  .progress-wrap {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 99;
+    height: 3px; background: var(--border);
+  }
+  .progress-bar {
+    height: 100%; background: var(--accent);
+    width: 0%; transition: width 0.4s ease;
+  }
+
+  /* LAYOUT */
+  .shell {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: calc(var(--nav-h) + 3px);
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px; flex-shrink: 0;
+    position: sticky; top: calc(var(--nav-h) + 3px);
+    height: calc(100vh - var(--nav-h) - 3px);
+    overflow-y: auto;
+    padding: 24px 0;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text2);
+    padding: 0 20px 12px;
+  }
+  .nav-item {
+    display: block; padding: 8px 20px;
+    font-size: 13px; color: var(--text2);
+    text-decoration: none; border-left: 2px solid transparent;
+    transition: all 0.2s; cursor: pointer;
+    line-height: 1.4;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface2); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); font-weight: 600; }
+  .nav-num { opacity: 0.4; font-size: 11px; margin-right: 6px; }
+  .nav-group { margin-top: 8px; }
+  .nav-group-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text2); opacity: 0.5;
+    padding: 12px 20px 4px;
+  }
+
+  /* MAIN */
+  .main { flex: 1; min-width: 0; padding: 40px 48px 80px; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 80px; scroll-margin-top: 80px; }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--accent); opacity: 0.6;
+    margin-top: 4px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px; font-weight: 700;
+    line-height: 1.2; color: var(--text);
+  }
+  .section-lead {
+    font-size: 15px; color: var(--text2);
+    margin-top: 8px; line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+  }
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--text); margin-bottom: 12px;
+  }
+  .card p { font-size: 14px; color: var(--text2); margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card p strong { color: var(--text); font-weight: 600; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 10px; padding: 16px 20px;
+    margin: 16px 0; font-size: 14px;
+    border-left: 3px solid;
+  }
+  .callout.tip { background: var(--blue-light); border-color: var(--blue); color: var(--text); }
+  .callout.warn { background: var(--yellow-light); border-color: var(--yellow); color: var(--text); }
+  .callout.good { background: var(--green-light); border-color: var(--green); color: var(--text); }
+  .callout.danger { background: var(--accent-light); border-color: var(--accent); color: var(--text); }
+  .callout-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 6px; opacity: 0.7;
+  }
+
+  /* ACCORDION */
+  .accordion { margin: 12px 0; }
+  .acc-item {
+    border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 8px; overflow: hidden;
+    background: var(--surface);
+  }
+  .acc-header {
+    padding: 14px 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    user-select: none; transition: background 0.2s;
+  }
+  .acc-header:hover { background: var(--surface2); }
+  .acc-arrow {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border-radius: 50%; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; transition: transform 0.3s;
+    color: var(--accent);
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    padding: 0 18px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 14px; color: var(--text2); line-height: 1.7;
+  }
+  .acc-item.open .acc-body { max-height: 4000px; padding: 0 18px 18px; }
+
+  /* Q&A BLOCKS */
+  .qa-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .qa-question {
+    background: var(--surface2);
+    padding: 16px 20px;
+    font-size: 15px; font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 12px; align-items: flex-start;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .qa-question:hover { background: var(--border); }
+  .qa-q-icon {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--accent); color: white;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    margin-top: 1px;
+  }
+  .qa-answer {
+    padding: 0 20px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s;
+    font-size: 14px; color: var(--text2); line-height: 1.75;
+  }
+  .qa-block.open .qa-answer { max-height: 5000px; padding: 20px; }
+  .qa-answer p { margin-bottom: 12px; }
+  .qa-answer p:last-child { margin-bottom: 0; }
+  .qa-answer strong { color: var(--text); font-weight: 600; }
+  .qa-answer .answer-step {
+    background: var(--surface2); border-radius: 8px;
+    padding: 12px 16px; margin: 10px 0;
+    border-left: 3px solid var(--accent);
+    font-size: 13px;
+  }
+  .qa-answer ul, .qa-answer ol {
+    margin: 8px 0 12px 20px;
+  }
+  .qa-answer li { margin-bottom: 6px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 16px 0; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; color: var(--text2); font-weight: 500;
+  }
+  .tag.hot { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .tag.blue { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+  .tag.green { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+  /* TIMELINE */
+  .timeline { margin: 16px 0; }
+  .tl-item { display: flex; gap: 16px; margin-bottom: 20px; }
+  .tl-dot {
+    width: 12px; height: 12px; flex-shrink: 0;
+    border-radius: 50%; background: var(--accent);
+    margin-top: 6px; position: relative;
+  }
+  .tl-dot::after {
+    content: ''; position: absolute;
+    left: 5px; top: 12px;
+    width: 2px; height: calc(100% + 8px);
+    background: var(--border);
+  }
+  .tl-item:last-child .tl-dot::after { display: none; }
+  .tl-content { flex: 1; }
+  .tl-year {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .tl-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .data-table th {
+    background: var(--surface2); text-align: left;
+    padding: 10px 14px; font-weight: 600; color: var(--text);
+    border-bottom: 2px solid var(--border);
+    font-family: 'Unbounded', sans-serif; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .data-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text2); vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--surface2); }
+
+  /* INTRO */
+  .intro-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative; overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .intro-hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle at top right, var(--accent-light) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .intro-hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px; font-weight: 700;
+    line-height: 1.2; margin-bottom: 16px;
+    color: var(--text);
+  }
+  .intro-hero h1 span { color: var(--accent); }
+  .intro-hero p { font-size: 15px; color: var(--text2); max-width: 600px; margin-bottom: 12px; }
+  .intro-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .badge {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 14px;
+    font-size: 12px; font-weight: 600; color: var(--text);
+  }
+
+  /* STRUCTURE DIAGRAM */
+  .struct-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+    font-size: 13px; color: var(--text);
+    text-align: center; font-weight: 600;
+  }
+  .struct-arrow { text-align: center; color: var(--text2); font-size: 18px; margin: 4px 0; }
+
+  /* METRIC CARD */
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+    text-align: center;
+  }
+  .metric-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .metric-def { font-size: 12px; color: var(--text2); }
+
+  /* KABINET SCHEME */
+  .kabinet-block {
+    background: var(--surface2); border-radius: 12px;
+    padding: 20px; margin: 12px 0;
+    border: 1px solid var(--border);
+  }
+  .kabinet-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--accent); margin-bottom: 12px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .kabinet-level {
+    background: var(--surface); border-radius: 8px;
+    padding: 10px 14px; margin-bottom: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .kl-icon { font-size: 16px; flex-shrink: 0; }
+  .kl-content strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+  .kl-content span { color: var(--text2); font-size: 12px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { padding: 24px 20px 60px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .intro-hero { padding: 24px; }
+    .intro-hero h1 { font-size: 20px; }
+  }
+
+  /* SMOOTH FADE */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeIn 0.4s ease both; }
+
+  /* Scrollspy highlight */
+  .highlight-flash {
+    animation: flashSection 1s ease;
+  }
+  @keyframes flashSection {
+    0% { background: var(--accent-light); }
+    100% { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-logo">ЦИАН <span>× Подготовка</span></div>
+  <div class="nav-controls">
+    <span id="progress-text" style="font-size:12px;color:var(--text2)">0%</span>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
+  </div>
+</nav>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Содержание</div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Введение</div>
+      <a class="nav-item" onclick="scrollTo('intro')"><span class="nav-num">00</span>О курсе</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Контекст</div>
+      <a class="nav-item" onclick="scrollTo('vacancy')"><span class="nav-num">01</span>Разбор вакансии</a>
+      <a class="nav-item" onclick="scrollTo('company')"><span class="nav-num">02</span>ЦИАН: продукт и бизнес</a>
+      <a class="nav-item" onclick="scrollTo('kpi')"><span class="nav-num">03</span>KPI и метрики</a>
+      <a class="nav-item" onclick="scrollTo('cjm')"><span class="nav-num">04</span>CJM клиента</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Инструменты</div>
+      <a class="nav-item" onclick="scrollTo('calltracking')"><span class="nav-num">05</span>Колтрекинг</a>
+      <a class="nav-item" onclick="scrollTo('retargeting')"><span class="nav-num">06</span>Ретаргетинг</a>
+      <a class="nav-item" onclick="scrollTo('direct')"><span class="nav-num">07</span>Яндекс Директ</a>
+      <a class="nav-item" onclick="scrollTo('vkads')"><span class="nav-num">08</span>VK Ads</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Процессы</div>
+      <a class="nav-item" onclick="scrollTo('abtests')"><span class="nav-num">09</span>A/B тесты</a>
+      <a class="nav-item" onclick="scrollTo('agencies')"><span class="nav-num">10</span>Работа с агентствами</a>
+      <a class="nav-item" onclick="scrollTo('feeds')"><span class="nav-num">11</span>Фиды</a>
+      <a class="nav-item" onclick="scrollTo('analytics')"><span class="nav-num">12</span>Аналитика и ТЗ</a>
+      <a class="nav-item" onclick="scrollTo('antifraud')"><span class="nav-num">13</span>Антифрод</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Я-кандидат</div>
+      <a class="nav-item" onclick="scrollTo('selfpres')"><span class="nav-num">14</span>Самопрезентация</a>
+      <a class="nav-item" onclick="scrollTo('cases')"><span class="nav-num">15</span>Мои кейсы</a>
+      <a class="nav-item" onclick="scrollTo('myquestions')"><span class="nav-num">16</span>Вопросы интервьюеру</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Тренажёр</div>
+      <a class="nav-item" onclick="scrollTo('qa')"><span class="nav-num">17</span>Вопросы и ответы</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- 00. INTRO -->
+    <div class="section" id="intro">
+      <div class="intro-hero">
+        <h1>Подготовка к собеседованию<br><span>в ЦИАН</span></h1>
+        <p>Ты идёшь на собеседование к Ивану Акимову, руководителю User Acquisition ЦИАН. Это не просто HR-скрининг — это разговор с практиком, который знает performance-маркетинг изнутри.</p>
+        <p>Этот учебник подготовит тебя системно: от понимания бизнеса ЦИАН до готовых ответов на каждый вероятный вопрос. После него ты будешь говорить уверенно и по делу.</p>
+        <div class="intro-badges">
+          <span class="badge">🎯 Вакансия: Перформанс маркетолог</span>
+          <span class="badge">🏢 Компания: ЦИАН</span>
+          <span class="badge">👤 Интервьюер: Иван Акимов, UA lead</span>
+          <span class="badge">📚 17 разделов</span>
+          <span class="badge">💬 70+ вопросов с ответами</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что ты получишь из этого курса</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>Понимание бизнеса ЦИАН</strong> — как устроен продукт, на чём зарабатывает, кто клиент</p>
+            <p><strong>Глубокие знания инструментов</strong> — Яндекс Директ, VK Ads, колтрекинг, фиды</p>
+            <p><strong>Эволюция рынка</strong> — как менялись кабинеты с 2022 по 2026</p>
+            <p><strong>Готовые ответы</strong> — структурные, с твоим опытом, убедительные</p>
+          </div>
+          <div>
+            <p><strong>Разбор твоих кейсов</strong> — MGCOM, Т-Банк, Digital-spirit — как их подавать</p>
+            <p><strong>Тактика интервью</strong> — как работать с агентствами, что говорить про метрики</p>
+            <p><strong>Умные вопросы</strong> — что спросить Ивана, чтобы выглядеть зрелым кандидатом</p>
+            <p><strong>Финальный тренажёр</strong> — 70+ вопросов с развёрнутыми ответами</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">📌 Как использовать учебник</div>
+        Читай последовательно — материал выстроен от простого к сложному. В финальном разделе (17) тренируй ответы вслух — это критично. Используй боковое меню для быстрого перехода.
+      </div>
+    </div>
+
+    <!-- 01. VACANCY -->
+    <div class="section" id="vacancy">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">Разбор вакансии</div>
+          <div class="section-lead">Что на самом деле ищет работодатель, какие задачи ключевые и как читать между строк</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ключевые задачи вакансии (переведено с HR-языка)</div>
+        <table class="data-table">
+          <thead><tr><th>Что написано</th><th>Что имеется в виду</th><th>Сигнал</th></tr></thead>
+          <tbody>
+            <tr><td>Курирование агентств и подрядчиков</td><td>Ты — менеджер агентств. Ставишь задачи, контролируешь результат, отвечаешь за их KPI перед бизнесом</td><td class="tag hot" style="display:inline-block;font-size:11px">🔴 Приоритет №1</td></tr>
+            <tr><td>Контроль Performance открутки</td><td>Ежедневная работа с кабинетами (лично или через агентства) + оптимизация</td><td></td></tr>
+            <tr><td>Курирование фидов</td><td>Технические фиды для динамической рекламы — ты должна понимать, что это, и уметь контролировать</td><td></td></tr>
+            <tr><td>Формирование ТЗ для аналитики</td><td>Ты не сама строишь отчёты — ты формулируешь задачу аналитику. Значит, понимаешь что нужно</td><td></td></tr>
+            <tr><td>Инициация экспериментов</td><td>Ты думаешь системно и генеришь гипотезы — не только исполняешь</td><td></td></tr>
+            <tr><td>Финансовое закрытие</td><td>Акты, сверки, бюджетный контроль — операционная зрелость</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что ЦИАН ищет в кандидате — реальные критерии</div>
+        <div class="accordion">
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              🏆 Опыт курирования агентств (самое важное)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Это первый пункт в требованиях — и стоит первым в задачах. Иван Акимов будет спрашивать про агентства обязательно. Ему важно: умеешь ли ты ставить задачи так, чтобы агентство их выполняло? Умеешь ли эскалировать, если не выполняют? Не уходишь ли в микроменеджмент?</p>
+              <div class="callout good">
+                <div class="callout-title">Твой козырь</div>
+                У тебя 9+ лет опыта, включая тимлид в MGCOM (управление командой 4 человека), клиентская работа с Медси, Ситилинк, Альфа-Банк. Ты знаешь, как выглядит партнёрство с обеих сторон.
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              🎯 Экспертиза в каналах до технических нюансов
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Формулировка «до уровня технических нюансов в кабинетах» означает: интервьюер будет уточнять детали. Не просто «работала с Директом», а «как именно настраивала ЕПК, какую стратегию выбирала и почему».</p>
+              <p>Каналы в приоритете: Яндекс Директ, VK Ads (и старый myTarget), CPA-сети, партнёрский маркетинг.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              📊 A/B тесты и умение оценить результаты
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Важно не только «запускала тесты», но и понимание: как определить значимость? когда остановить? что считать победой? Это покажет аналитическую зрелость.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              📋 ТЗ аналитикам и отложенный эффект
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Это означает: ты умеешь думать о том, что нужно измерить, и объяснить это другому специалисту. Для ЦИАН особенно важен «отложенный эффект канала» — пользователь видел рекламу сегодня, позвонил через 2 недели. Как это атрибутировать?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-title">⚠️ Типичная ошибка кандидата</div>
+        Рассказывать слишком подробно про технику и забывать про управление. ЦИАН хочет человека, который <strong>руководит процессом</strong>, а не сидит в кабинете 8 часов. Если ты будешь говорить только «настраивала кампании», а не «ставила задачи агентству, контролировала KPI, эскалировала» — это слабо.
+      </div>
+    </div>
+
+    <!-- 02. COMPANY -->
+    <div class="section" id="company">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">ЦИАН: продукт и бизнес</div>
+          <div class="section-lead">Как устроен продукт, на чём зарабатывает и как это влияет на маркетинг</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ЦИАН — что это за продукт</div>
+        <p>ЦИАН — крупнейший в России маркетплейс недвижимости, которому 20+ лет. Ежемесячная аудитория — свыше 19 миллионов человек. Компания входит в топ-10 мировых сайтов по недвижимости. 1300+ сотрудников, полностью удалённый формат.</p>
+        <p>Это <strong>двусторонняя платформа</strong>: одна сторона — покупатели/арендаторы (B2C), другая — агентства и застройщики (B2B). Платят вторые, пользуются первые.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🏠 B2C — частные лица</div>
+          <p><strong>Кто:</strong> люди, которые ищут квартиру для покупки или аренды</p>
+          <p><strong>Что делают на ЦИАН:</strong> смотрят объявления, сохраняют в избранное, звонят агентам</p>
+          <p><strong>Маркетинг:</strong> UAC-кампании на привлечение в приложение, контекст по запросам «купить квартиру», ретаргетинг по просмотренным объявлениям</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🏢 B2B — агентства и застройщики</div>
+          <p><strong>Кто:</strong> риелторы, агентства недвижимости, девелоперы (застройщики)</p>
+          <p><strong>Что делают на ЦИАН:</strong> размещают объявления, платят за лиды (CPL), покупают продвижение</p>
+          <p><strong>Маркетинг:</strong> лидогенерация для бизнеса, кампании на привлечение профессионалов рынка</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">На чём зарабатывает ЦИАН</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Модель 1: CPL от застройщиков</div>
+              <div class="tl-text">Застройщики платят за каждый лид (звонок, заявку). Это основная модель для новостроек. KPI команды маркетинга — стоимость качественного лида.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Модель 2: Подписки для агентств</div>
+              <div class="tl-text">Агентства платят месячную подписку за право размещать объявления + платят за продвижение. ЦИАН мотивирован привлекать больше активных агентов.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Модель 3: Ипотека</div>
+              <div class="tl-text">Партнёрские программы с банками. Пользователь получает ипотеку через ЦИАН — банк платит комиссию. KPI — конверсия в одобрение.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Модель 4: CPC/CPA для отдельных объявлений</div>
+              <div class="tl-text">Продвижение конкретного объявления за плату. Продавец платит за клики или за показы — ЦИАН выступает как рекламная площадка внутри себя.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Продуктовые вертикали ЦИАН (как разделены кампании)</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>🏗️ Новостройки</strong> — самый дорогой сегмент, застройщики платят много, конкуренция за лид высокая. CPL может быть несколько тысяч рублей.</p>
+            <p><strong>🏠 Вторичка</strong> — агентства недвижимости, разнородная аудитория, длинный цикл принятия решения.</p>
+          </div>
+          <div>
+            <p><strong>🏡 Аренда</strong> — более короткий цикл, пользователь решает быстрее. Хороший канал для мобильных кампаний.</p>
+            <p><strong>💳 Ипотека</strong> — отдельная воронка, нужны пользователи, которые уже смотрели объекты и готовы к финансовому шагу.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Как это влияет на маркетинг</div>
+        <p>Рекламные кампании ЦИАН почти наверняка разделены по вертикалям (новостройки / аренда / ипотека) и по гео (Москва / регионы). Разные KPI, разные ставки, разный CPA. Ты должна уметь рассуждать на этом уровне: «Для новостроек в Москве CPL может быть 1500–3000 ₽, для аренды — ниже, цикл короче».</p>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ На собеседовании</div>
+        Если спросят «что знаешь о ЦИАН» — не говори только «это сайт для поиска квартир». Скажи: двусторонняя платформа, B2C + B2B, монетизация через CPL от застройщиков и подписки агентств, ипотечное партнёрство. Это покажет, что ты думаешь как перформанс-маркетолог, а не как пользователь.
+      </div>
+    </div>
+
+    <!-- 03. KPI -->
+    <div class="section" id="kpi">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">KPI и метрики</div>
+          <div class="section-lead">Какие метрики важны для этой роли, как их читать и как объяснять свой выбор</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="metric-card"><div class="metric-name">CPL</div><div class="metric-def">Cost Per Lead — стоимость лида (звонок, заявка). Основная метрика для ЦИАН.</div></div>
+        <div class="metric-card"><div class="metric-name">CPI</div><div class="metric-def">Cost Per Install — стоимость установки приложения. Важна для mobile-направления.</div></div>
+        <div class="metric-card"><div class="metric-name">CPA</div><div class="metric-def">Cost Per Action — стоимость целевого действия. Зависит от того, что считается целью.</div></div>
+        <div class="metric-card"><div class="metric-name">CR</div><div class="metric-def">Conversion Rate — конверсия на каждом этапе воронки (клик → сессия → лид).</div></div>
+        <div class="metric-card"><div class="metric-name">CTR</div><div class="metric-def">Click-Through Rate — кликабельность объявления. Индикатор качества креатива/таргетинга.</div></div>
+        <div class="metric-card"><div class="metric-name">ДРР</div><div class="metric-def">Доля рекламных расходов = расходы / выручка × 100%. Альтернатива ROMI для ecom-логики.</div></div>
+        <div class="metric-card"><div class="metric-name">CAC</div><div class="metric-def">Customer Acquisition Cost — стоимость привлечения клиента (шире, чем CPL).</div></div>
+        <div class="metric-card"><div class="metric-name">ROMI</div><div class="metric-def">Return on Marketing Investment — возврат на маркетинговые инвестиции.</div></div>
+        <div class="metric-card"><div class="metric-name">Retention</div><div class="metric-def">Удержание пользователей в приложении. Day 1, Day 7, Day 30.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Метрики по уровням воронки</div>
+        <table class="data-table">
+          <thead><tr><th>Уровень воронки</th><th>Метрика</th><th>Что показывает</th></tr></thead>
+          <tbody>
+            <tr><td>Охват / показы</td><td>Impressions, CPM, VTR</td><td>Насколько широко охватили аудиторию</td></tr>
+            <tr><td>Клик</td><td>CTR, CPC</td><td>Качество объявления, соответствие аудитории</td></tr>
+            <tr><td>Визит на сайт</td><td>Bounce Rate, глубина, время</td><td>Качество трафика, соответствие посадочной</td></tr>
+            <tr><td>Целевое действие</td><td>CR, CPA, CPL, CPI</td><td>Эффективность воронки в целом</td></tr>
+            <tr><td>Качество лида</td><td>% квалифицированных лидов, % фрода</td><td>Ценность привлечённого трафика</td></tr>
+            <tr><td>Пост-конверсия</td><td>Retention D1/D7/D30, LTV</td><td>Долгосрочная ценность пользователя</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Post-view и post-click атрибуция</div>
+        <p><strong>Post-click</strong> — конверсия засчитывается, если пользователь кликнул по рекламе и потом совершил целевое действие. Стандартный подход.</p>
+        <p><strong>Post-view</strong> — конверсия засчитывается, если пользователь видел рекламу (но не кликал), а потом совершил действие. Особенно важно для медийной рекламы и брендинга.</p>
+        <p>Для ЦИАН с длинным циклом сделки post-view важен: пользователь мог видеть баннер 3 недели назад, а позвонить сегодня. Без post-view атрибуции ты не увидишь влияние медийки на конверсию.</p>
+        <div class="callout tip">
+          <div class="callout-title">Как говорить об этом на собеседовании</div>
+          «Для недвижимости стандартное окно атрибуции в 7 дней недостаточно — цикл решения может быть от месяца до полугода. Мы должны смотреть и на post-click, и на post-view конверсии с окном 30–90 дней, иначе мы недооцениваем вклад верхнеуровневых каналов.»
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Типичная ошибка</div>
+        Называть только CPL и CPI, не объясняя, <em>почему именно они</em>. Сильный кандидат объясняет логику: «CPL — потому что звонок для ЦИАН — ключевая конверсия, за которую платит застройщик». Добавляй причины.
+      </div>
+    </div>
+
+    <!-- 04. CJM -->
+    <div class="section" id="cjm">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">CJM клиента ЦИАН</div>
+          <div class="section-lead">Путь пользователя в недвижимости, длинный цикл сделки и где работает каждый канал</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Путь пользователя в недвижимости (полная карта)</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">1. Осознание потребности</div>
+              <div class="tl-text">«Нужно переехать / купить своё / снять жильё». Человек начинает гуглить, смотреть YouTube, читать статьи про ипотеку. <strong>Канал: медийная реклама, контент, SEO.</strong> Цель — попасть в список площадок, о которых он знает.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2. Активный поиск</div>
+              <div class="tl-text">Человек заходит на ЦИАН, Авито, ДомКлик. Вводит запросы типа «купить квартиру Москва», фильтрует по районам. Устанавливает приложение. <strong>Канал: контекст по запросам, UAC, поисковый ретаргетинг.</strong></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">3. Сравнение и изучение</div>
+              <div class="tl-text">Возвращается несколько раз, добавляет в избранное, сравнивает варианты. Между сессиями проходят дни и недели. <strong>Канал: ретаргетинг по просмотренным объявлениям, email-рассылки, пуш-уведомления.</strong></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">4. Контакт — ключевое событие</div>
+              <div class="tl-text">Звонит или пишет агенту / застройщику. Это главная конверсия для ЦИАН. <strong>Именно здесь срабатывает колтрекинг.</strong> 80% конверсий — не с первого визита. Первые 20% событий — к 8-му дню, полная картина — к 27-му.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">5. Просмотр и сделка</div>
+              <div class="tl-text">Офлайн — просмотр объекта, переговоры, ипотека. ЦИАН уже не участвует, но может предложить ипотечный калькулятор и партнёрские продукты.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Отложенная конверсия — почему это критично для ЦИАН</div>
+        <p>В недвижимости человек принимает решение <strong>от нескольких недель до нескольких месяцев</strong>. Это значит:</p>
+        <ul style="margin-left:20px;margin-top:8px;font-size:14px;color:var(--text2)">
+          <li>Первый клик по рекламе и финальный звонок разделены во времени</li>
+          <li>Если смотреть конверсии только за 7 дней — ты видишь меньше половины картины</li>
+          <li>Окно атрибуции должно быть 30–90 дней</li>
+          <li>Ретаргетинг должен «преследовать» пользователя долго (30–60 дней минимум)</li>
+          <li>Post-view конверсии важны — медийка работает, даже если нет клика</li>
+        </ul>
+        <div class="callout good">
+          <div class="callout-title">Готовый ответ на вопрос «почему важен длинный цикл?»</div>
+          «В недвижимости путь от первого контакта с рекламой до звонка в агентство занимает от 2 недель до нескольких месяцев. Данные ЦИАН показывают: 80% конверсий происходят не при первом визите, а картина становится полной только к 27-му дню. Поэтому мы обязаны смотреть на атрибуцию с длинным окном, строить ретаргетинг с 60-дневным окном, и учитывать post-view события — иначе мы режем бюджеты, которые на самом деле работают.»
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Где работает каждый канал в воронке</div>
+        <table class="data-table">
+          <thead><tr><th>Этап воронки</th><th>Канал</th><th>Формат</th></tr></thead>
+          <tbody>
+            <tr><td>Верх воронки (Awareness)</td><td>Медийная реклама, VK, YouTube</td><td>Видео, баннеры, охватные форматы</td></tr>
+            <tr><td>Середина (Consideration)</td><td>Контекст (Директ), таргет, CPA</td><td>Поисковые кампании, смарт-баннеры, UAC</td></tr>
+            <tr><td>Нижняя часть (Decision)</td><td>Ретаргетинг, партнёры, email</td><td>Динамические объявления по просмотренным объектам</td></tr>
+            <tr><td>Удержание (Retention)</td><td>Push, email, in-app сети</td><td>Напоминания о сохранённых объявлениях, снижение цены</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 05. CALLTRACKING -->
+    <div class="section" id="calltracking">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div>
+          <div class="section-title">Колтрекинг</div>
+          <div class="section-lead">Как работает, зачем нужен и почему это особенно важно для ЦИАН</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что такое колтрекинг и почему он критичен</div>
+        <p>Колтрекинг — инструмент, который определяет, из какого рекламного канала пришёл звонок. Для ЦИАН это критично: <strong>звонок агенту или застройщику — это ключевая конверсия</strong>, за которую платят клиенты платформы.</p>
+        <p>Без колтрекинга ты видишь: «пользователь позвонил». С колтрекингом ты видишь: «пользователь кликнул по объявлению в Директе по ключевому слову "купить квартиру москва 2 комнаты", перешёл на страницу ЖК, через 3 дня вернулся через ретаргетинг, и на 12-й день позвонил».</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📞 Статический колтрекинг</div>
+          <p>Один номер = один канал. Например:</p>
+          <ul style="margin:8px 0 0 16px;font-size:13px;color:var(--text2)">
+            <li>Номер А — Яндекс Директ</li>
+            <li>Номер Б — VK Ads</li>
+            <li>Номер В — офлайн-реклама</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Плюс:</strong> просто, дёшево. <strong>Минус:</strong> не видишь конкретное объявление, ключевое слово, устройство.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Динамический колтрекинг</div>
+          <p>Номер подменяется под каждую сессию. Пользователю показывается уникальный номер — и когда он звонит, система знает: кто это, откуда пришёл, по какому ключевому слову.</p>
+          <p><strong>Плюс:</strong> полная атрибуция до ключевого слова. <strong>Минус:</strong> дороже, требует пула подменных номеров.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Как строится атрибуция звонков</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">1. Пользователь приходит по рекламе</div>
+              <div class="tl-text">Система фиксирует utm-метки, источник, устройство, ключевое слово. Присваивает ему уникальный подменный номер.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2. Пользователь видит номер и звонит</div>
+              <div class="tl-text">Звонок идёт через систему колтрекинга. Система фиксирует: звонок состоялся, длительность, время.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">3. Данные передаются в аналитику</div>
+              <div class="tl-text">Конверсия «звонок» передаётся в Яндекс Директ, VK Ads и т.д. через пиксель или postback. Алгоритм рекламного кабинета учится оптимизировать под тех, кто звонит.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">4. Качество звонков оценивается</div>
+              <div class="tl-text">Не все звонки равны. Длительность < 30 секунд = вероятно, мусор. Интеграция с CRM позволяет определить «целевой» звонок — тот, который привёл к записи или сделке.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Связь с твоим опытом</div>
+        <p>В <strong>MGCOM</strong> ты настраивала postback-интеграции для CPA-партнёров — это и есть передача данных о конверсии (в т.ч. звонков) от трекера в рекламный кабинет. Для клиента Медси звонок был ключевой конверсией — там точно работал колтрекинг.</p>
+        <p>В <strong>Digital-spirit</strong> ты внедряла фрод-аналитику и настраивала postback-интеграции — это прямая связь с качеством трекинга звонков.</p>
+        <div class="callout good">
+          <div class="callout-title">Готовый ответ на «как работала с колтрекингом»</div>
+          «Работала с колтрекингом у нескольких клиентов в MGCOM — в первую очередь в медицинском сегменте (Медси), где звонок был основной конверсией. Настраивала postback-интеграции между CPA-партнёрами и кабинетами рекламных систем. Понимаю разницу между статическим и динамическим колтрекингом: для оценки канала в целом достаточно статического, для оптимизации под ключевые слова нужен динамический с передачей в Метрику. В Digital-spirit также занималась настройкой postback и разбором качества звонков при работе с Adjust/Appsflyer — чтобы в кабинет передавались только целевые события.»
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Проблемы колтрекинга — обязательно знать</div>
+        <ul style="font-size:14px;margin-left:16px">
+          <li><strong>Нехватка пула номеров</strong> — если пула мало, разным пользователям показывается один номер, атрибуция ломается</li>
+          <li><strong>Кросс-девайсные пользователи</strong> — смотрел на телефоне, позвонил с другого — система не свяжет</li>
+          <li><strong>Длинное окно</strong> — колтрекинг обычно держит номер 15–30 минут или до конца сессии. Если человек вернулся через 3 дня — новый номер, атрибуция потеряна</li>
+          <li><strong>Фрод-звонки</strong> — партнёры могут накручивать звонки роботами. Нужна фильтрация по длительности, уникальности номера</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 06. RETARGETING -->
+    <div class="section" id="retargeting">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div>
+          <div class="section-title">Ретаргетинг</div>
+          <div class="section-lead">Сегментация, окна, кейс ЦИАН и как строить грамотную стратегию</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Базовая логика ретаргетинга</div>
+        <p>Ретаргетинг — возврат пользователей, которые уже взаимодействовали с продуктом, но не совершили целевое действие. В отличие от привлечения нового трафика, ретаргетинг работает с теплой аудиторией — стоимость конверсии ниже, качество выше.</p>
+        <p>Главный принцип: <strong>чем глубже пользователь прошёл по воронке, тем более персонализированным должен быть ретаргетинг</strong>.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Сегментация по глубине воронки — как правильно</div>
+        <table class="data-table">
+          <thead><tr><th>Сегмент</th><th>Критерий</th><th>Сообщение в рекламе</th><th>Ставка</th></tr></thead>
+          <tbody>
+            <tr><td>Горячие</td><td>Смотрел карточку объявления, не позвонил, < 7 дней</td><td>«Квартира ещё доступна» / персонализированный показ того же объекта</td><td>Высокая</td></tr>
+            <tr><td>Тёплые</td><td>Был на сайте, добавил в избранное, 7–30 дней</td><td>«Похожие объявления», «Похожие ЖК»</td><td>Средняя</td></tr>
+            <tr><td>Холодные</td><td>Был на сайте более 30 дней назад</td><td>Общий ремайндер, ЦИАН как бренд</td><td>Низкая</td></tr>
+            <tr><td>Конвертированные</td><td>Уже позвонил / оставил заявку</td><td>Исключить! Иначе тратишь бюджет зря</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Кейс ЦИАН: ретаргетинг для мобильного приложения</div>
+        <p>ЦИАН запускал ретаргетинг через «Рекламу мобильных приложений» в РСЯ. Ключевые решения:</p>
+        <ul style="margin:10px 0 0 16px;font-size:14px;color:var(--text2)">
+          <li>Аудитории сегментировались по глубине воронки: <strong>просмотр карточки новостройки → 30 дней без конверсии → старше 30 дней</strong></li>
+          <li>Разные ставки и бюджеты для каждого сегмента</li>
+          <li>Результат: <strong>более 90% конверсий пришли через in-app плейсменты</strong></li>
+        </ul>
+        <div class="callout tip">
+          <div class="callout-title">Как говорить об этом</div>
+          «Я знаком с кейсом ЦИАН по ретаргетингу мобильного приложения — они сегментировали аудитории по глубине воронки и времени с последнего визита, ставили разные ставки и получили 90%+ конверсий через in-app. Это близко к тому, как я строила ретаргетинг в [своём проекте] — там тоже ключевым было исключение уже конвертированных и разные сообщения для горячих и тёплых.»
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Окна ретаргетинга для недвижимости</div>
+        <div class="grid-3">
+          <div class="struct-box">7 дней<br><span style="font-size:11px;font-weight:400;color:var(--text2)">Горячий сегмент, максимальная ставка</span></div>
+          <div class="struct-box">30 дней<br><span style="font-size:11px;font-weight:400;color:var(--text2)">Тёплый, средняя ставка, другой посыл</span></div>
+          <div class="struct-box">60–90 дней<br><span style="font-size:11px;font-weight:400;color:var(--text2)">Холодный, напоминание о ЦИАН, низкая ставка</span></div>
+        </div>
+        <p style="margin-top:12px;font-size:14px;color:var(--text2)">Для недвижимости 7 дней — это только «горячий» сегмент. Настоящий ретаргетинг должен работать минимум 30–60 дней, потому что цикл принятия решения длинный.</p>
+      </div>
+    </div>
+
+    <!-- 07. DIRECT -->
+    <div class="section" id="direct">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <div>
+          <div class="section-title">Яндекс Директ — полный разбор</div>
+          <div class="section-lead">Эволюция с 2022 года, структура кабинета в 2026, инструменты, стратегии и ответы на технические вопросы</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Эволюция Яндекс Директ: 2022 → 2024 → 2026</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2022 — Уход Google, революция рынка</div>
+              <div class="tl-text">В марте 2022 Google Ads прекратил работу в России. Весь бюджет с Google Ads перетёк в Яндекс Директ — это вызвало резкий рост аукциона и CPC. Рекламодатели экстренно перестраивали стратегии. Яндекс получил монополию на контекст в России и резко ускорил развитие продукта. Тогда в кабинете ещё существовал привычный формат: отдельные кампании — поисковые, РСЯ, ретаргетинг. Ручное управление ставками было нормой.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2023 — Появление ЕПК и форсированная автоматизация</div>
+              <div class="tl-text">Яндекс запустил Единую Перформанс Кампанию (ЕПК) — формат, который объединяет поиск и РСЯ в одной кампании с автоматическим распределением. Начался переход от ручных стратегий к автостратегиям. Появилась стратегия «Максимум конверсий» с автоматическим CPA и недельным бюджетом. Яндекс начал агрессивно продвигать автоматику, иногда принудительно мигрируя кабинеты.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2024 — Зрелость автоматизации</div>
+              <div class="tl-text">Ручное управление ставками стало нишевым инструментом. ЕПК стала стандартом. Яндекс улучшил look-alike на основе Крипты — своей DMP-системы. Появились улучшенные смарт-баннеры с поддержкой нескольких фидов. Реклама в Telegram через РСЯ стала доступной через кабинет Директа. Яндекс усилил интеграцию с AppMetrica для мобильных кампаний.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2026 — Текущее состояние</div>
+              <div class="tl-text">Директ полностью автоматизирован в части стратегий. Ручные ставки сохранились, но используются редко. ЕПК — основной тип кампании. Появились нейрокреативы — автогенерация объявлений на основе ИИ. Расширены плейсменты: поиск, РСЯ, Карты, Telegram, in-app. Смарт-баннеры работают со сложными фидами (как у ЦИАН с объявлениями о недвижимости).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Структура кабинета Яндекс Директ в 2026</div>
+        <div class="kabinet-block">
+          <div class="kabinet-title">Структура аккаунта</div>
+          <div class="kabinet-level">
+            <div class="kl-icon">🏢</div>
+            <div class="kl-content">
+              <strong>Аккаунт (логин)</strong>
+              <span>Один логин = несколько кампаний. Общий доступ к балансу и настройкам</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">📁</div>
+            <div class="kl-content">
+              <strong>Кампания</strong>
+              <span>Тип (ЕПК / РСЯ / Смарт / Мастер / UAC и др.) + стратегия + бюджет + гео + расписание</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">📂</div>
+            <div class="kl-content">
+              <strong>Группа объявлений</strong>
+              <span>Аудитория / ключевые слова / условия показа + таргетинг</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">📄</div>
+            <div class="kl-content">
+              <strong>Объявление</strong>
+              <span>Заголовки, тексты, изображения, видео, расширения (быстрые ссылки, уточнения)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Типы кампаний в Директе (что актуально в 2026)</div>
+        <div class="accordion">
+          <div class="acc-item open">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              ЕПК — Единая Перформанс Кампания (основной тип)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Что это:</strong> кампания, которая автоматически показывается и на поиске, и в РСЯ. Яндекс сам решает, куда направить бюджет — туда, где ниже стоимость конверсии.</p>
+              <p><strong>Плюсы:</strong> не нужно делить бюджет вручную, алгоритм оптимизирует сразу по всем каналам, проще управлять.</p>
+              <p><strong>Минусы:</strong> меньше контроля над тем, где именно показывается реклама. Требует достаточного объёма данных для обучения (минимум 10–20 конверсий в неделю).</p>
+              <p><strong>Когда использовать:</strong> когда цель — конверсии (лиды, звонки, установки), есть хорошо настроенные цели в Метрике.</p>
+              <div class="callout tip" style="margin-top:10px">
+                <div class="callout-title">Для ЦИАН</div>
+                ЕПК — вероятно, основной инструмент закупки трафика. Цели: звонок (через колтрекинг), заявка, установка приложения.
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Смарт-баннеры (динамический ретаргетинг)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Что это:</strong> баннеры, которые автоматически генерируются на основе фида. Для ЦИАН — фид из объявлений о недвижимости. Пользователь, смотревший квартиры в Хамовниках, видит баннер именно с теми объектами, которые он просматривал.</p>
+              <p><strong>Как работает:</strong> ты загружаешь фид (список объектов с ценами, фото, адресами), Директ автоматически формирует персонализированные баннеры.</p>
+              <p><strong>Плейсмент:</strong> только РСЯ (сеть сайтов-партнёров). На поиске не показывается.</p>
+              <p><strong>Ключевая настройка:</strong> фильтры по фиду (например, только новостройки от 5 млн), аудитории ретаргетинга (кто смотрел, кто добавил в избранное).</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Реклама мобильных приложений (UAC-аналог)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Что это:</strong> кампании для привлечения пользователей в мобильное приложение. Интеграция с AppMetrica.</p>
+              <p><strong>Плейсменты:</strong> поиск, РСЯ, in-app сеть (внутри других приложений), Яндекс Карты.</p>
+              <p><strong>Цели:</strong> install, регистрация, конкретное действие в приложении (например, просмотр карточки объявления).</p>
+              <p><strong>Стратегии:</strong> CPI (оптимизация под стоимость установки), CPATAB (под действие внутри приложения).</p>
+              <p><strong>Для ЦИАН:</strong> приложение — ключевой продукт, кампании на UAC/in-app — приоритет.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Мастер кампаний (упрощённый формат)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Что это:</strong> автоматизированный тип кампании с минимальными настройками — Яндекс сам подбирает аудиторию, плейсменты, таргетинг на основе сайта.</p>
+              <p><strong>Для кого:</strong> малый бизнес, тесты, быстрый запуск.</p>
+              <p><strong>Для ЦИАН:</strong> не основной инструмент — слишком мало контроля для крупного перформанс-закупа.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Динамические объявления (на основе сайта)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Что это:</strong> объявления, которые генерируются автоматически на основе контента сайта или фида. Яндекс сканирует страницы и формирует релевантные объявления.</p>
+              <p><strong>Для ЦИАН:</strong> отличный инструмент для охвата длинного хвоста поисковых запросов — все запросы типа «купить двушку в Бутово» без необходимости прописывать каждое ключевое слово вручную.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Стратегии в Директе — когда что выбирать</div>
+        <table class="data-table">
+          <thead><tr><th>Стратегия</th><th>Когда использовать</th><th>Важное условие</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Максимум конверсий</strong> (без ограничения CPA)</td><td>На старте, когда важно набрать конверсии для обучения алгоритма</td><td>Достаточный бюджет, готовность к нестабильному CPA поначалу</td></tr>
+            <tr><td><strong>Оптимизация конверсий с ограничением CPA</strong></td><td>Когда CPA известен и нужно его держать</td><td>Минимум 10–20 конверсий в неделю для стабильного обучения</td></tr>
+            <tr><td><strong>Оптимизация по ДРР</strong></td><td>Когда есть данные о доходе с конверсии (привязка к CRM)</td><td>Передача ценности конверсии в Метрику</td></tr>
+            <tr><td><strong>Недельный бюджет (макс. кликов)</strong></td><td>Охватные кампании, когда конверсий мало</td><td>Низкая CPC на выходе, но качество трафика нестабильное</td></tr>
+            <tr><td><strong>Ручное управление</strong></td><td>Тестирование отдельных ставок, анализ ключевых слов</td><td>Требует постоянного мониторинга, нишевый инструмент</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Плейсменты Яндекс Директ в 2026</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>🔍 Поиск Яндекса</strong> — объявления над и под результатами поиска. Самый горячий трафик — пользователь уже ищет.</p>
+            <p><strong>📱 РСЯ</strong> — Рекламная Сеть Яндекса. Тысячи сайтов-партнёров, мобильные приложения. Более широкая аудитория, ниже CPC, ниже конверсия.</p>
+            <p><strong>🗺️ Яндекс Карты</strong> — георекламный формат. Актуален для агентств недвижимости, показывающих офисы продаж и ЖК.</p>
+          </div>
+          <div>
+            <p><strong>💬 Telegram (через РСЯ)</strong> — с 2024 Яндекс предлагает размещение в Telegram-каналах через свою сеть. Доступно в рамках кампаний РСЯ/ЕПК.</p>
+            <p><strong>📱 In-app</strong> — реклама внутри мобильных приложений-партнёров. Ключевой плейсмент для UAC и ретаргетинга приложения.</p>
+            <p><strong>🎬 Видео-реклама</strong> — в РСЯ и на партнёрских ресурсах. Форматы: instream, outstream.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Аудитории и ретаргетинг в Директе</div>
+        <div class="accordion">
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Сегменты Яндекс Метрики
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Самый мощный инструмент ретаргетинга в Директе. Ты создаёшь сегмент в Метрике (например: «посетил страницу новостройки, провёл более 60 секунд, не заполнил форму»), и показываешь рекламу именно им.</p>
+              <p>Для ЦИАН это особенно мощно: можно сегментировать по типу просмотренных объявлений (новостройки, аренда, вторичка), по фильтрам, по источнику прихода.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Похожие аудитории (Look-alike)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>На основе твоей аудитории конвертированных пользователей Яндекс строит look-alike — пользователей с похожим поведением и характеристиками.</p>
+              <p>Работает через систему Яндекс Крипта — анонимизированные данные о поведении в экосистеме Яндекса. Качество выше, чем в других системах, т.к. Яндекс знает о поведении пользователей очень много.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Аудитории Яндекс (загрузка баз CRM)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Можно загрузить базу телефонов или emails из CRM. Яндекс матчит их с пользователями в своей экосистеме.</p>
+              <p>Используется для исключения уже конвертировавшихся (чтобы не тратить бюджет) или для построения look-alike от реальных клиентов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Плюсы и минусы автоматизации — что говорить на интервью</div>
+        <p><strong>Плюсы:</strong> алгоритм обрабатывает тысячи сигналов одновременно (устройство, время, история поиска, поведение), которые человек не может учесть вручную. Скорость оптимизации выше. При достаточном объёме данных — лучший CPA.</p>
+        <p><strong>Минусы:</strong> требует чистых данных — «мусор на входе = мусор на выходе». Период обучения (2–3 недели) — нестабильные результаты. Чёрный ящик — не всегда понятно, почему алгоритм принял то или иное решение. Требует достаточного объёма конверсий (минимум 10/неделю).</p>
+        <p><strong>Правильная позиция:</strong> «Автоматика — инструмент, а не замена стратегии. Моя задача — правильно настроить цели, передавать качественные данные о конверсиях, задавать правильные ограничения. Тогда алгоритм работает на меня, а не против.»</p>
+      </div>
+    </div>
+
+    <!-- 08. VK ADS -->
+    <div class="section" id="vkads">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <div>
+          <div class="section-title">VK Ads — полный разбор</div>
+          <div class="section-lead">Что стало с myTarget, структура VK Ads в 2026, плейсменты, стратегии и технические нюансы</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Эволюция таргетированной рекламы в России: 2022 → 2026</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2022 — Блокировки Instagram* и Facebook*, перераспределение бюджетов</div>
+              <div class="tl-text">В марте 2022 Meta* была признана нежелательной организацией. Instagram* и Facebook* заблокированы. Огромный объём бюджетов (по оценкам — более 50% рынка таргета) перетёк в ВКонтакте и myTarget. Оба кабинета перегрелись. Аудитория ВКонтакте резко выросла. myTarget оставался как отдельная платформа с упором на Одноклассники и партнёрскую сеть.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2023 — Запуск VK Ads и миграция из старых кабинетов</div>
+              <div class="tl-text">VK Group запустила новый единый кабинет — VK Ads. Это не просто ребрендинг myTarget: новая платформа с другой архитектурой, новой системой ставок и автоматическими стратегиями. Старый кабинет ВКонтакте начал устаревать. myTarget формально существовал, но развитие замедлилось — VK Group начала направлять ресурсы в VK Ads. Началась принудительная и добровольная миграция рекламодателей.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2024 — VK Ads становится стандартом</div>
+              <div class="tl-text">VK Ads — основная платформа. Появились новые форматы: VK Клипы (короткие видео, аналог TikTok), расширенные возможности поискового таргетинга. Старый кабинет ВКонтакте ограничил функциональность. myTarget перестал активно развиваться — часть функций доступна только в VK Ads.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2026 — Текущее состояние</div>
+              <div class="tl-text">VK Ads — единственный актуальный кабинет для таргетированной рекламы в экосистеме VK Group. myTarget технически существует, но не развивается — большинство рекламодателей перешли на VK Ads. Через VK Ads управляют рекламой и на веб, и на приложение. Плейсменты охватывают ВКонтакте, Одноклассники, VK Клипы, RuStore, партнёрскую сеть.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Структура кабинета VK Ads в 2026</div>
+        <div class="kabinet-block">
+          <div class="kabinet-title">Иерархия VK Ads</div>
+          <div class="kabinet-level">
+            <div class="kl-icon">🏢</div>
+            <div class="kl-content">
+              <strong>Рекламный кабинет</strong>
+              <span>Аккаунт организации. Единый баланс, управление доступами</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">🎯</div>
+            <div class="kl-content">
+              <strong>Кампания</strong>
+              <span>Цель кампании (трафик, конверсии, установки приложения, охват) + бюджет + стратегия</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">👥</div>
+            <div class="kl-content">
+              <strong>Группа объявлений</strong>
+              <span>Аудитория (таргетинг по интересам, демографии, поведению, ретаргетинг) + плейсменты + расписание</span>
+            </div>
+          </div>
+          <div class="kabinet-level">
+            <div class="kl-icon">🖼️</div>
+            <div class="kl-content">
+              <strong>Объявление</strong>
+              <span>Текст, изображение, видео, формат (карточки, история, клип, универсальная запись)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Цели кампаний в VK Ads</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>Конверсии на сайте</strong> — оптимизация под покупку, заявку, звонок (через пиксель)</p>
+            <p><strong>Трафик на сайт</strong> — максимум переходов по минимальной цене</p>
+            <p><strong>Охват</strong> — максимальный охват уникальных пользователей</p>
+            <p><strong>Вступления в сообщество</strong> — рост аудитории группы ВКонтакте</p>
+          </div>
+          <div>
+            <p><strong>Установки приложения</strong> — CPI-оптимизация, интеграция с трекерами</p>
+            <p><strong>Действия в приложении</strong> — оптимизация под внутренние события (через трекер)</p>
+            <p><strong>Каталог товаров</strong> — динамическая реклама по фиду (аналог смарт-баннеров)</p>
+            <p><strong>Лид-форма</strong> — сбор заявок прямо внутри ВКонтакте</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Плейсменты VK Ads</div>
+        <table class="data-table">
+          <thead><tr><th>Плейсмент</th><th>Что это</th><th>Для чего подходит</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Лента ВКонтакте</strong></td><td>Нативные записи в ленте пользователя</td><td>Широкий охват, конверсии, ретаргетинг</td></tr>
+            <tr><td><strong>Одноклассники</strong></td><td>Лента ОК (аудитория 35+, более провинциальная)</td><td>Другая аудитория — тест для ЦИАН в регионах</td></tr>
+            <tr><td><strong>VK Клипы</strong></td><td>Короткое видео (аналог Reels/TikTok)</td><td>Охват молодой аудитории, видео-форматы</td></tr>
+            <tr><td><strong>Stories ВКонтакте</strong></td><td>Вертикальные истории</td><td>Мобильный охват, брендинг</td></tr>
+            <tr><td><strong>Боковая колонка</strong></td><td>Десктоп-баннеры сбоку страницы ВКонтакте</td><td>Дешёвый охват, ретаргетинг (CTR ниже)</td></tr>
+            <tr><td><strong>RuStore</strong></td><td>Реклама в российском магазине приложений</td><td>UAC — привлечение в мобильное приложение</td></tr>
+            <tr><td><strong>Партнёрская сеть</strong></td><td>Сайты и приложения-партнёры VK</td><td>Расширение охвата за пределы VK</td></tr>
+            <tr><td><strong>Поиск ВКонтакте</strong></td><td>Реклама в результатах поиска ВКонтакте (2024+)</td><td>Горячий трафик по интентным запросам</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Аудитории и таргетинг в VK Ads</div>
+        <div class="accordion">
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Пиксель VK — основа ретаргетинга
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Пиксель VK устанавливается на сайт и фиксирует посетителей. На основе пикселя можно создавать аудитории ретаргетинга (все посетители, посетители конкретных страниц) и look-alike.</p>
+              <p>Для ЦИАН пиксель должен быть настроен на ключевые события: просмотр карточки объявления, добавление в избранное, начало заполнения формы, звонок (через событие).</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Загрузка баз CRM (кастомные аудитории)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Загружаешь телефоны или emails — VK матчит с пользователями. Используется для исключения уже обратившихся клиентов или для look-alike от реальных покупателей.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Look-alike (похожие аудитории)
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>На основе загруженной базы или пикселя VK строит похожую аудиторию. Размер регулируется: чем шире — тем больше охват, но ниже точность. Рекомендуемый размер seed-аудитории — минимум 1000 человек.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Поведенческий и интересный таргетинг
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Таргетинг по интересам (недвижимость, ипотека, ремонт и дизайн интерьеров), по поведению (активность в сообществах агентств недвижимости), по демографии и гео.</p>
+              <p>VK знает, в каких группах состоит пользователь, что он лайкает и читает — это даёт хорошую точность таргетинга на целевую аудиторию недвижимости.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Ключевые отличия Директа от VK Ads — как объяснять</div>
+        <p><strong>Яндекс Директ — интентный трафик.</strong> Человек уже ищет — он вводит запрос «купить квартиру». Ты показываешь рекламу в момент потребности. Более горячий трафик, выше CPC, выше конверсия.</p>
+        <p><strong>VK Ads — аудиторный таргетинг.</strong> Человек листает ленту. Ты прерываешь его интерес. Трафик холоднее, дешевле, больше объём. Хорошо работает для охвата и ретаргетинга.</p>
+        <p><strong>Правильная стратегия:</strong> использовать оба инструмента в связке. Директ — для захвата спроса, VK Ads — для формирования спроса и ретаргетинга.</p>
+      </div>
+    </div>
+
+    <!-- 09. AB TESTS -->
+    <div class="section" id="abtests">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <div>
+          <div class="section-title">A/B тесты в перформанс-маркетинге</div>
+          <div class="section-lead">Как правильно строить эксперименты, оценивать результаты и рассказывать о них на интервью</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что тестировать в performance-маркетинге</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>Креативы:</strong> заголовок, изображение, CTA, формат (статика vs. видео)</p>
+            <p><strong>Аудитории:</strong> разные сегменты ретаргетинга, look-alike разного размера, разные интересы</p>
+            <p><strong>Посадочные страницы:</strong> разные лендинги, разные формы, разный порядок блоков</p>
+          </div>
+          <div>
+            <p><strong>Ставки и стратегии:</strong> CPA vs ДРР, разные значения целевого CPA</p>
+            <p><strong>Условия в CPA:</strong> разные ставки для партнёров, разные офферы (% vs фикс)</p>
+            <p><strong>Геотаргетинг:</strong> разные гео, разные ставки по регионам</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Как правильно строить A/B тест</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">1. Гипотеза</div>
+              <div class="tl-text">«Если мы изменим Х на Y, то показатель Z вырастет/упадёт, потому что [логика]». Гипотеза без объяснения «почему» — это не гипотеза, это догадка.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2. Метрика успеха</div>
+              <div class="tl-text">Одна главная метрика (primary). Например, CPL. Можно следить за вторичными (CTR, CR), но победитель определяется по главной. Не меняй метрику по ходу теста!</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">3. Размер выборки</div>
+              <div class="tl-text">Заранее посчитай, сколько конверсий нужно для статистической значимости. Правило большого пальца: минимум 100 конверсий на каждый вариант. Меньше — результат ненадёжен.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">4. Чистота теста</div>
+              <div class="tl-text">Тестируй одно изменение за раз. Обеспечь равный бюджет на варианты. Запусти одновременно. Не меняй ничего по ходу. Учти сезонность — не запускай тест в праздники, если это повлияет на результат.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">5. Статистическая значимость</div>
+              <div class="tl-text">Результат значим при p-value < 0.05 (95% уверенности). Простым языком: ты уверен на 95%, что разница — не случайность. Используй онлайн-калькуляторы (Evan Miller, AB Testguide).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-title">⚠️ Типичные ошибки A/B тестов</div>
+        <ul style="font-size:14px;margin-left:16px">
+          <li><strong>Peeking</strong> — смотреть на результаты каждый день и останавливать «победителя» раньше времени. Случайные флуктуации могут выглядеть как победа.</li>
+          <li><strong>Тест нескольких переменных</strong> — меняешь и заголовок, и картинку. Не поймёшь, что именно сработало.</li>
+          <li><strong>Маленькая выборка</strong> — 10 конверсий на вариант — это не результат, это шум.</li>
+          <li><strong>Разные условия</strong> — один вариант запущен в пятницу, другой в понедельник. Результат несопоставим.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Твой кейс A/B теста из Т-Банка (как рассказывать)</div>
+        <p>В Т-Банке ты проводила A/B тестирование ставок, креативов и условий в партнёрской программе «Тинькофф Путешествия».</p>
+        <div class="callout good">
+          <div class="callout-title">Шаблон ответа (STAR)</div>
+          <p><strong>Ситуация:</strong> «В рамках запуска партнёрской программы Т-Банк Путешествия нужно было найти оптимальные условия для партнёров — ставку вознаграждения и формат оффера.»</p>
+          <p><strong>Задача:</strong> «Нужно было протестировать несколько вариантов условий и найти тот, который даёт лучший баланс объёма и экономики.»</p>
+          <p><strong>Действие:</strong> «Я разделила партнёров на группы, дала разным группам разные ставки. Замерила CR, объём и качество трафика на горизонте [X недель].»</p>
+          <p><strong>Результат:</strong> «Выяснилось, что [вариант X] даёт на Y% больше конверсий при той же ставке — мы масштабировали именно его.»</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. AGENCIES -->
+    <div class="section" id="agencies">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <div>
+          <div class="section-title">Работа с агентствами и подрядчиками</div>
+          <div class="section-lead">Это приоритет №1 в вакансии. Иван Акимов точно спросит об этом.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Как правильно выстраивать работу с агентством</div>
+        <div class="accordion">
+          <div class="acc-item open">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Постановка задач — как правильно
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Хорошее ТЗ агентству содержит: цель кампании, целевую аудиторию, KPI (CPL, CPI, объём конверсий), бюджет и его разбивку по каналам, сроки запуска, требования к креативам, формат отчётности.</p>
+              <p>Плохое ТЗ: «сделайте нам рекламу в ВКонтакте, хотим больше заявок». Это приводит к тому, что агентство делает то, что им удобно, а не то, что нужно.</p>
+              <div class="callout tip" style="margin-top:10px">
+                <div class="callout-title">Твой опыт</div>
+                В MGCOM ты была с другой стороны — была агентством, получала задачи от клиентов. Ты понимаешь, что хорошее ТЗ ускоряет работу и снижает количество итераций. Это сильный аргумент.
+              </div>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Контроль KPI без микроменеджмента
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Микроменеджмент — это когда ты контролируешь каждую ставку и каждое объявление. Это неэффективно и убивает отношения с агентством.</p>
+              <p>Правильный подход: <strong>согласуешь KPI на неделю/месяц → агентство работает → ты смотришь на итоговые цифры → еженедельная встреча с разбором отклонений</strong>.</p>
+              <p>Контролируй не процесс, а результат. Если KPI выполняется — доверяй процессу. Если не выполняется — тогда погружайся глубже.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Что делать, если агентство не выполняет KPI
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p><strong>Шаг 1: Понять причину.</strong> Внешние факторы (рынок, сезонность) или проблемы в работе агентства (не та аудитория, плохие креативы, неверная стратегия)?</p>
+              <p><strong>Шаг 2: Запросить объяснение и план.</strong> «KPI не выполнен. Объясните, почему, и что планируете изменить в следующую неделю.»</p>
+              <p><strong>Шаг 3: Дать время на исправление.</strong> Если агентство понимает проблему и имеет план — дай 1–2 недели.</p>
+              <p><strong>Шаг 4: Эскалация.</strong> Если ситуация не улучшается — эскалируй внутри агентства (менеджер → руководитель группы → директор по работе с клиентами). Фиксируй письменно.</p>
+              <p><strong>Шаг 5: Пересмотр контракта или смена подрядчика.</strong> Если системного улучшения нет — это сигнал, что партнёрство не работает.</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              Как проверять качество работы агентства
+              <div class="acc-arrow">▼</div>
+            </div>
+            <div class="acc-body">
+              <p>Регулярно сверяй данные из кабинета агентства с твоими данными из аналитики. Расхождения — сигнал проблемы.</p>
+              <p>Проверяй: совпадают ли CPL/CPI в кабинете с тем, что видит твой трекер? Нет ли накрутки метрик? Соответствует ли качество трафика (процент целевых звонков, bounce rate) ожидаемому?</p>
+              <p>Запрашивай доступ к рекламным кабинетам напрямую — это стандартная практика. «Только читать» достаточно, чтобы видеть настройки и статистику.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Финансовая работа с агентствами</div>
+        <p>В вакансии прямо прописано «ведение документации, договоров, финансовое закрытие». Это значит:</p>
+        <ul style="margin:10px 0 0 16px;font-size:14px;color:var(--text2)">
+          <li>Ты контролируешь подписание договоров и актов</li>
+          <li>Сверяешь фактические расходы с плановыми</li>
+          <li>Участвуешь в закрытии периода с отделом финансов</li>
+          <li>Ведёшь бюджетный трекер по каналам</li>
+        </ul>
+        <p style="margin-top:10px">Это у тебя есть: в MGCOM ты вела «ведение документооборота, сверок, договоров», в Т-Банке — «планирование по ОКР, документооборот, финансовая отчётность».</p>
+      </div>
+
+      <div class="callout good">
+        <div class="callout-title">Готовый ответ на «как работала с агентствами»</div>
+        «В MGCOM я была со стороны агентства — это дало мне понимание того, как выглядит хорошее и плохое взаимодействие с клиентом. Когда перешла в сторону клиента (Digital-spirit, Т-Банк, Спортмастер), я выстраивала работу иначе: прежде всего — чёткое ТЗ с KPI и дедлайнами, еженедельные синхронизации с разбором отклонений, доступ к кабинетам для верификации данных. Если агентство не выполняло KPI, я сначала разбиралась в причинах, затем требовала план корректировок с конкретными сроками. Эскалировала только если два цикла подряд без результата.»
+      </div>
+    </div>
+
+    <!-- 11. FEEDS -->
+    <div class="section" id="feeds">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <div>
+          <div class="section-title">Фиды</div>
+          <div class="section-lead">Что это, зачем нужны и почему ЦИАН уделяет им отдельное внимание</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что такое фид и зачем он нужен</div>
+        <p>Фид (feed) — структурированный файл с данными о товарах/объектах, который используется для автоматической генерации рекламных объявлений. В формате XML, YML или CSV.</p>
+        <p>Для ЦИАН фид — это база объявлений о недвижимости: каждый объект со своими атрибутами (адрес, цена, площадь, фото, ссылка на карточку). На основе фида Директ генерирует смарт-баннеры, VK Ads — динамические объявления каталога.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Как используются фиды в рекламе ЦИАН</div>
+        <table class="data-table">
+          <thead><tr><th>Канал</th><th>Тип фида</th><th>Что генерирует</th></tr></thead>
+          <tbody>
+            <tr><td>Яндекс Директ</td><td>YML (Яндекс Market Language)</td><td>Смарт-баннеры — персонализированные объявления с теми объектами, которые просматривал пользователь</td></tr>
+            <tr><td>VK Ads</td><td>XML / JSON</td><td>Динамическая реклама каталога — карточки объектов в ленте</td></tr>
+            <tr><td>Criteo / RTB House</td><td>XML</td><td>Ретаргетинговые баннеры на партнёрских сайтах (ты работала с этим!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Что важно проверять в фиде</div>
+        <ul style="margin:0 0 0 16px;font-size:14px;color:var(--text2)">
+          <li><strong>Актуальность данных</strong> — цена и наличие должны обновляться в реальном времени или хотя бы ежедневно. Если объявление продано, а в фиде ещё живёт — пользователь увидит нерелевантное объявление, конверсия упадёт.</li>
+          <li><strong>Полнота атрибутов</strong> — все обязательные поля заполнены (цена, название, ссылка, фото). Объекты без фото хуже кликаются.</li>
+          <li><strong>Корректность URL</strong> — ссылки ведут на реальные страницы, не на 404.</li>
+          <li><strong>Размер файла</strong> — очень большой фид может загружаться медленно и обновляться реже.</li>
+          <li><strong>Сегментация</strong> — можно использовать фильтры внутри кабинета, чтобы показывать только нужный срез объектов (новостройки отдельно, аренда отдельно).</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Что делать, если фид ломается</div>
+        <p>Первый сигнал — резкое падение охвата смарт-баннеров или динамических объявлений. Алгоритм не может генерировать объявления без данных.</p>
+        <p>Действия: проверь дату последнего обновления фида → проверь структуру файла на ошибки (валидатор YML) → эскалируй в техническую команду. На время ремонта запусти статические объявления как запасной вариант.</p>
+      </div>
+    </div>
+
+    <!-- 12. ANALYTICS -->
+    <div class="section" id="analytics">
+      <div class="section-header">
+        <div class="section-num">12</div>
+        <div>
+          <div class="section-title">Аналитика и постановка ТЗ</div>
+          <div class="section-lead">Как работать с данными, ставить задачи аналитикам и оценивать отложенный эффект</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Какие отчёты нужны для оптимизации</div>
+        <table class="data-table">
+          <thead><tr><th>Отчёт</th><th>Срезы</th><th>Зачем</th></tr></thead>
+          <tbody>
+            <tr><td>Эффективность каналов</td><td>Канал, CPL, объём, CR</td><td>Куда направить бюджет</td></tr>
+            <tr><td>Воронка по этапам</td><td>Показы → Клики → Визиты → Лиды</td><td>Где теряются пользователи</td></tr>
+            <tr><td>Качество лидов</td><td>% целевых звонков, длительность</td><td>Какой трафик реально ценен</td></tr>
+            <tr><td>Когортный отчёт</td><td>Дата первого контакта, конверсия за 30/60/90 дней</td><td>Отложенный эффект каналов</td></tr>
+            <tr><td>Ретаргетинг</td><td>Сегменты аудитории, CR каждого сегмента</td><td>Эффективность возврата</td></tr>
+            <tr><td>Фрод-аналитика</td><td>% невалидных кликов/установок, источник</td><td>Очистка трафика</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Как ставить ТЗ аналитикам</div>
+        <p>Хорошее ТЗ содержит:</p>
+        <ol style="margin:10px 0 0 16px;font-size:14px;color:var(--text2)">
+          <li><strong>Бизнес-вопрос:</strong> что ты хочешь понять? «Какой канал приносит наибольший объём качественных лидов при CPL до X рублей?»</li>
+          <li><strong>Метрики:</strong> что именно измеряем? CPL, CR, качество звонка (длительность > 60 сек).</li>
+          <li><strong>Срезы:</strong> по каким измерениям? Канал, тип устройства, гео, тип объекта (новостройка/аренда).</li>
+          <li><strong>Период:</strong> за какое время? Минимум 30 дней из-за длинного цикла.</li>
+          <li><strong>Формат:</strong> дашборд в BI? Выгрузка в Google Sheets? Автообновление?</li>
+          <li><strong>Дедлайн:</strong> когда нужно?</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Оценка отложенного эффекта канала</div>
+        <p>Для ЦИАН особенно важно: пользователь увидел рекламу сегодня → позвонил через 3 недели. Как это учитывать?</p>
+        <p><strong>Когортный анализ:</strong> группируешь пользователей по дате первого контакта с каналом. Смотришь, сколько из них конвертировались за 30/60/90 дней. Сравниваешь когорты каналов.</p>
+        <p><strong>Post-view атрибуция:</strong> если пользователь видел медийку, но не кликал — и потом конвертировался. Фиксируется через пиксели и View-Through Attribution в трекерах.</p>
+        <p><strong>Инкрементальность:</strong> самый честный, но сложный подход. Делишь аудиторию на тестовую (видит рекламу) и контрольную (не видит). Сравниваешь конверсию. Разница = реальный эффект канала.</p>
+      </div>
+    </div>
+
+    <!-- 13. ANTIFRAUD -->
+    <div class="section" id="antifraud">
+      <div class="section-header">
+        <div class="section-num">13</div>
+        <div>
+          <div class="section-title">Антифрод и качество трафика</div>
+          <div class="section-lead">Как распознать плохой трафик и что с ним делать</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Сигналы некачественного трафика</div>
+        <div class="grid-2">
+          <div>
+            <p><strong>Аномально высокий CTR</strong> при низкой конверсии — много кликов, мало лидов</p>
+            <p><strong>Короткие сессии</strong> — bounce rate > 90%, время на сайте < 5 секунд</p>
+            <p><strong>Один IP или устройство</strong> — много конверсий с одного источника</p>
+          </div>
+          <div>
+            <p><strong>Звонки-молчанки</strong> — длительность < 10 секунд, сразу бросают трубку</p>
+            <p><strong>Аномальный пик конверсий</strong> в определённые часы или дни</p>
+            <p><strong>Несоответствие географии</strong> — трафик из регионов, которые не таргетировали</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Твой опыт с антифродом из MGCOM</div>
+        <p>В MGCOM ты разрабатывала антифрод-систему (AMS). Это сильнейший кейс на собеседовании в ЦИАН — они точно спросят.</p>
+        <div class="callout good">
+          <div class="callout-title">Как рассказывать об AMS</div>
+          «В MGCOM мы работали с большим объёмом CPA-трафика от десятков партнёров. Чтобы контролировать качество, я участвовала в разработке антифрод-системы: мы автоматически помечали подозрительные конверсии по набору сигналов — аномально короткие сессии, повторяющиеся устройства, несоответствие гео. Это позволило снизить долю фрода примерно с [X]% до [Y]% и сэкономить на оплате некачественных лидов. Сейчас в Digital-spirit я также внедряю фрод-аналитику для клиентов — настраиваю постбэк только для верифицированных событий.»
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. SELF PRESENTATION -->
+    <div class="section" id="selfpres">
+      <div class="section-header">
+        <div class="section-num">14</div>
+        <div>
+          <div class="section-title">Самопрезентация</div>
+          <div class="section-lead">Как ответить на «расскажи о себе» сильно, структурно и убедительно</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Структура самопрезентации (2–3 минуты)</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">1. Кто ты (10 секунд)</div>
+              <div class="tl-text">«Я — специалист по перформанс и партнёрскому маркетингу с 9+ годами опыта, специализируюсь на CPA, mobile и работе с несколькими каналами одновременно.»</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2. Путь (30 секунд)</div>
+              <div class="tl-text">«Начинала в Adnow — международный опыт в Азии. Потом 5 лет в MGCOM — выросла до тимлида, строила CPA-стратегии для крупных клиентов: Альфа-Банк, Медси, L'Oreal, управляла командой. Затем — на сторону клиента: Спортмастер, Т-Банк, сейчас Digital-spirit — эксперт по CPA и mobile.»</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">3. Почему ЦИАН (20 секунд)</div>
+              <div class="tl-text">«ЦИАН — это продукт с огромным масштабом, сложной воронкой и реальным performance-маркетингом. Здесь есть агентства, фиды, мобайл, длинный цикл атрибуции — всё то, с чем я умею работать, и в чём хочу расти.»</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">4. Что принесу (20 секунд)</div>
+              <div class="tl-text">«Я готова взять на себя курирование агентств, настройку процессов контроля KPI, работу с фидами и выстраивание аналитической отчётности. У меня есть опыт с обеих сторон — и как агентство, и как клиент.»</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Типичные ошибки самопрезентации</div>
+        <ul style="font-size:14px;margin-left:16px">
+          <li>Пересказывать резюме пункт за пунктом — это скучно</li>
+          <li>Говорить слишком много об образовании — здесь важен опыт</li>
+          <li>Не связывать рассказ с вакансией — говоришь о себе в вакууме</li>
+          <li>Не упоминать переходы — почему ушла из MGCOM? из Т-Банка?</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 15. CASES -->
+    <div class="section" id="cases">
+      <div class="section-header">
+        <div class="section-num">15</div>
+        <div>
+          <div class="section-title">Мои кейсы — как использовать на интервью</div>
+          <div class="section-lead">Сильнейшие кейсы из резюме с готовыми ответами для каждого вопроса</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Кейс 1: Антифрод-система в MGCOM (AMS)</div>
+        <div class="tags"><span class="tag hot">Антифрод</span><span class="tag hot">Аналитика</span><span class="tag hot">Системное мышление</span></div>
+        <p><strong>Когда использовать:</strong> вопросы про качество трафика, контроль партнёров, системный подход</p>
+        <p><strong>Краткая версия:</strong> «Разрабатывала антифрод-систему в MGCOM — автоматически помечала подозрительные конверсии по набору сигналов, что снизило долю фрода и повысило качество лидов для клиентов.»</p>
+        <p><strong>Полная версия:</strong> «В MGCOM мы работали с десятками CPA-партнёров. Проблема: часть трафика была некачественной — короткие сессии, нецелевые звонки, повторяющиеся устройства. Мы разработали AMS (Antifraud Management System) совместно с аналитиками: набор правил автоматической маркировки подозрительных конверсий. Это позволило не оплачивать фродовые события партнёрам, улучшить качество данных для оптимизации кабинетов и повысить доверие клиентов к нашим отчётам.»</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Кейс 2: Запуск «Тинькофф Путешествия» с нуля (Т-Банк)</div>
+        <div class="tags"><span class="tag hot">Запуск с нуля</span><span class="tag blue">A/B тесты</span><span class="tag green">Партнёрская программа</span></div>
+        <p><strong>Когда использовать:</strong> вопросы про запуск нового продукта, выстраивание партнёрской программы, A/B тесты</p>
+        <p><strong>Краткая версия:</strong> «Запустила партнёрскую программу Т-Банк Путешествия с нуля — офферы по авиабилетам и отелям, A/B тестирование условий, запуск медийных кампаний через Ozon, Авито, Едадил.»</p>
+        <p><strong>Полная версия:</strong> «В Т-Банке мне поручили запустить партнёрскую программу нового продукта — Тинькофф Путешествия (авиабилеты и отели). Начала с конкурентного анализа и разработки УТП для партнёров. Адаптировала платформу под задачи e-com: настроила пиксели, метки, лендинги. Провела A/B тесты ставок вознаграждения — нашла оптимальный баланс между привлекательностью для партнёра и экономикой продукта. Параллельно запустила медийные кампании через нетипичные для финтека площадки: Ozon, Авито, Едадил. Вела ежедневный контроль воронки: install → регистрация → первая покупка.»</p>
+        <p><strong>На какие цифры опираться:</strong> готовься назвать хотя бы относительные результаты — «CR вырос на X%», «стоимость установки снизилась» и т.д. Если точных цифр нет — говори «по итогам тестирования мы масштабировали вариант X, как наиболее эффективный».</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Кейс 3: Тимлидство в MGCOM (управление командой 4 человека)</div>
+        <div class="tags"><span class="tag hot">Управление командой</span><span class="tag blue">Обучение</span><span class="tag green">Стратегия</span></div>
+        <p><strong>Когда использовать:</strong> вопросы про менеджмент, управление, приоритизацию, рост</p>
+        <p><strong>Краткая версия:</strong> «Была тимлидом CPA-направления в MGCOM — команда 4 человека, управление KPI, создание обучающих курсов, участие в тендерах (S7, ВТБ, Гемотест).»</p>
+        <p><strong>Полная версия:</strong> «4 года 9 месяцев в MGCOM, из них последние годы — тимлид CPA. Управляла командой: подбор, развитие, контроль KPI. Создавала обучающие курсы для сотрудников и клиентов. Вела крупных клиентов: Медси, Ситилинк, Альфа-Банк, L'Oreal. Готовила стратегии для тендеров — S7, ВТБ, Гемотест. Разрабатывала антифрод-систему и автоматизацию отчётности. Замещала руководителя направления.»</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Кейс 4: Ретаргетинг и фиды в Спортмастере</div>
+        <div class="tags"><span class="tag blue">Ретаргетинг</span><span class="tag blue">Фиды</span><span class="tag green">CPA-стратегия</span></div>
+        <p><strong>Когда использовать:</strong> вопросы про ретаргетинг, фиды, работу с партнёрами</p>
+        <p><strong>Краткая версия:</strong> «В Спортмастере разрабатывала CPA-стратегию, запускала ретаргетинг, контролировала актуальность фидов и партнёров.»</p>
+        <p><strong>Полная версия:</strong> «В Спортмастере отвечала за CPA по офферам Спортмастер и Urban Vibes. Запустила и оптимизировала ретаргетинг. Контролировала актуальность лендингов, креативов и фидов — это было особенно важно в сезонные пики. Участвовала в совместной разработке платформы реферальной программы с UX-дизайнерами и аналитиками. Подключала, тестировала и оптимизировала партнёров: CPA-сети, блогеры, SaaS, managed in-app.»</p>
+      </div>
+    </div>
+
+    <!-- 16. MY QUESTIONS -->
+    <div class="section" id="myquestions">
+      <div class="section-header">
+        <div class="section-num">16</div>
+        <div>
+          <div class="section-title">Вопросы интервьюеру</div>
+          <div class="section-lead">Умные вопросы, которые покажут твою зрелость и реальный интерес</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Про команду и роль</div>
+          <p>«Как сейчас разделена работа между инхаус-командой и агентствами — что делается внутри, что отдаётся на аутсорс?»</p>
+          <p>«Каков размер команды UA и с кем эта роль будет взаимодействовать чаще всего?»</p>
+          <p>«Какие первые 90 дней вы видите для человека на этой позиции?»</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Про каналы и стратегию</div>
+          <p>«Какие каналы сейчас в приоритете, а что планируете масштабировать в 2026?»</p>
+          <p>«Были ли эксперименты с новым поисковым таргетингом ВКонтакте — и как результаты?»</p>
+          <p>«Как вы сейчас работаете с длинным циклом атрибуции в недвижимости — есть ли настроенные когортные отчёты?»</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Про аналитику</div>
+          <p>«Как устроена аналитика — есть ли BI-дашборды, или работаете в Google Sheets?»</p>
+          <p>«Есть ли у вас выстроенная post-view атрибуция и как оцениваете вклад верхнеуровневых каналов?»</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Про KPI и ожидания</div>
+          <p>«Как выглядит успех на этой позиции через полгода — по каким метрикам вы будете оценивать результат?»</p>
+          <p>«Как сейчас оцениваете качество трафика от партнёров — есть ли антифрод-система?»</p>
+          <p>«Есть ли сейчас задачи, которые требуют срочного решения и куда новый человек мог бы сразу погрузиться?»</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Q&A -->
+    <div class="section" id="qa">
+      <div class="section-header">
+        <div class="section-num">17</div>
+        <div>
+          <div class="section-title">Финальный тренажёр: Вопросы и ответы</div>
+          <div class="section-lead">Все вероятные вопросы собеседования сгруппированы по темам. Кликни на вопрос — получи развёрнутый ответ.</div>
+        </div>
+      </div>
+
+      <div class="callout tip" style="margin-bottom:24px">
+        <div class="callout-title">📌 Как использовать этот раздел</div>
+        Кликай на каждый вопрос, читай ответ, закрывай и пробуй пересказать своими словами. Потом открывай снова и сравнивай. Отвечай вслух — это критично для интервью.
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:24px 0 12px">🏢 Блок 1: О тебе и твоём опыте</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Расскажи о себе — кто ты, чем занималась?</div>
+        <div class="qa-answer">
+          <p>«Я — перформанс и партнёрский маркетолог с опытом 9+ лет. Начинала в Adnow с международных рынков (Азия: Таиланд, Китай, Вьетнам), потом почти 5 лет в MGCOM — выросла до тимлида CPA-направления, управляла командой из 4 человек, вела крупных клиентов: Медси, Альфа-Банк, L'Oreal. Затем перешла на сторону клиента: Спортмастер — CPA по двум офферам, Т-Банк — запуск партнёрской программы Тинькофф Путешествия с нуля. Сейчас в Digital-spirit как перформанс-эксперт — запускаю CPA и mobile кампании для нескольких клиентов параллельно.</p>
+          <p>Моя специализация — это стык CPA, mobile и работы с несколькими каналами: контекст, таргет, партнёрские сети, in-app. Умею выстраивать процессы с нуля, строить антифрод, ставить задачи агентствам и оценивать качество трафика.»</p>
+          <div class="answer-step">💡 После этого коротко добавь: «ЦИАН привлекает масштабом задачи, длинным циклом атрибуции и тем, что здесь перформанс — это действительно сложный продукт.»</div>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Почему ты уходила из MGCOM? Почему из Т-Банка?</div>
+        <div class="qa-answer">
+          <p><strong>MGCOM →</strong> «В MGCOM я выросла до тимлида и проработала почти 5 лет. Агентская среда даёт широкий охват, но рано или поздно хочешь работать глубоко с одним продуктом, влиять на стратегию, а не только исполнять. Поэтому перешла на сторону клиента — сначала Спортмастер, потом Т-Банк.»</p>
+          <p><strong>Т-Банк →</strong> «В Т-Банке я запустила партнёрскую программу Путешествий с нуля и выполнила основной проект. Дальнейшее развитие там предполагало более узкую специализацию, а мне было важно развиваться в более широком performance-контексте. Digital-spirit предложил это — работу с несколькими крупными клиентами параллельно, mobile и CPA в разных нишах.»</p>
+          <div class="answer-step">💡 Главный принцип: объясняй смену через рост и развитие, не через конфликты или разочарование.</div>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Какие инструменты и системы ты использовала?</div>
+        <div class="qa-answer">
+          <p>«Из трекеров: Appsflyer, Adjust, Appmetrica — для mobile. Из аналитики: Яндекс Метрика, Google Analytics, GTM, Tableau, BI-инструменты. Из рекламных кабинетов: Яндекс Директ, VK Ads (и старый myTarget), Facebook/Instagram до блокировки, TikTok. Из CPA-сетей: Admitad, AdvCake, CityAds, Flocktory, Где Слон, Get4click. Также работала с партнёрским ретаргетингом: Criteo, RTB House. Из прочего: AdRiver, кабинет Ozon, CRM-системы, 1С: Документооборот.»</p>
+          <p>«Сейчас дополнительно изучаю применение ИИ в маркетинге — прохожу курс по нейросетям.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">🤝 Блок 2: Работа с агентствами</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Расскажи, как выстраивала работу с агентствами: кто ставил задачи, кто контролировал, как решались конфликты?</div>
+        <div class="qa-answer">
+          <p>«Работала с агентствами с обеих сторон — и как исполнитель в MGCOM, и как заказчик в Спортмастере, Т-Банке и Digital-spirit. Это даёт мне хорошее понимание того, как выглядит хорошее взаимодействие.</p>
+          <p>Моя схема как заказчика: сначала — чёткое ТЗ с KPI, сроками, требованиями к отчётности и доступом к кабинетам. Затем — еженедельные синхронизации с разбором данных. Я не погружаюсь в операционку агентства, если KPI выполняется. Но если цифры отклоняются — смотрю кабинеты сама, задаю конкретные вопросы.</p>
+          <p>По конфликтам: если агентство не выполняет KPI — сначала разбираюсь в причинах: внешние (рынок, сезонность) или внутренние (неверная стратегия, плохие креативы). Если причина внутренняя — прошу план корректировок с конкретными шагами. Если два цикла без улучшения — эскалирую внутри агентства и фиксирую письменно.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как проверяла, что агентство не накручивает показатели?</div>
+        <div class="qa-answer">
+          <p>«Первое — прямой доступ к кабинетам. Я всегда запрашиваю read-only доступ к рекламным аккаунтам агентства. Это позволяет видеть реальные цифры, настройки и структуру кампаний — а не только то, что агентство решило показать в отчёте.</p>
+          <p>Второе — сверка с собственной аналитикой. Данные из кабинета агентства всегда сверяю с Метрикой, трекером (Appsflyer/Adjust) и CRM. Расхождения — сигнал для разбора.</p>
+          <p>Третье — качество лидов. Количество конверсий само по себе — не гарантия. Смотрю на качество: длительность звонков, процент целевых, конверсию в следующий этап воронки. Если CPA отличный, но качество лидов низкое — это фрод или неправильный таргетинг.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как ставила ТЗ агентству — по каналам, форматам, целям?</div>
+        <div class="qa-answer">
+          <p>«ТЗ всегда содержит несколько уровней:</p>
+          <ul>
+            <li><strong>Бизнес-цель:</strong> что мы хотим достичь (X лидов в месяц при CPL не выше Y)</li>
+            <li><strong>Канальные задачи:</strong> что делаем в каждом канале — конкретные кампании, форматы, бюджеты</li>
+            <li><strong>KPI:</strong> чёткие метрики с числами — CPL, CPI, CR, объём</li>
+            <li><strong>Аудитория:</strong> описание целевой аудитории, что исключать</li>
+            <li><strong>Креативы:</strong> гайдлайны или готовые материалы, что можно менять, что нельзя</li>
+            <li><strong>Отчётность:</strong> какие данные нужны, в каком формате, как часто</li>
+            <li><strong>Доступы:</strong> к каким системам нужен доступ с нашей стороны</li>
+          </ul>
+          <p>Хорошее ТЗ сокращает количество итераций и снимает неопределённость. Я всегда проверяю, что агентство поняло ТЗ одинаково — прошу подтвердить понимание своими словами.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">📊 Блок 3: Метрики и аналитика</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>На какие показатели смотришь в первую очередь при оценке кампании?</div>
+        <div class="qa-answer">
+          <p>«Зависит от этапа. Если кампания новая — сначала смотрю на технические сигналы: CTR (правильно ли мы таргетируемся и цепляет ли объявление), CR (правильно ли работает посадочная), качество трафика (время на сайте, bounce rate).</p>
+          <p>Если кампания работает — фокус на конверсионных метриках: CPL или CPI (зависит от цели), CR по воронке. Для ЦИАН CPL — ключевая метрика, потому что звонок — это то, за что платят застройщики.</p>
+          <p>Также обязательно смотрю на качество конверсий: доля целевых звонков (длительность > 60 сек), процент отказных лидов. Дешёвый CPL с некачественными лидами — хуже дорогого CPL с качественными.</p>
+          <p>Для мобайл добавляется: Retention D1/D7, стоимость ключевого действия в приложении (не просто install).»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как составляла ТЗ аналитикам — что должно быть в отчёте?</div>
+        <div class="qa-answer">
+          <p>«ТЗ аналитику всегда начинаю с бизнес-вопроса — что именно мы хотим понять? Например: "Какой канал приносит наибольший объём качественных лидов при CPL до X рублей?"</p>
+          <p>Дальше описываю: метрики (CPL, CR, качество звонка), срезы (канал, устройство, гео, тип объекта), период (для ЦИАН — минимум 30 дней из-за длинного цикла), формат (дашборд в BI или выгрузка, нужна ли автоматизация), дедлайн.</p>
+          <p>Важный момент: для недвижимости обязательно прошу когортный анализ — группировку пользователей по дате первого контакта с конверсией за 30/60/90 дней. Иначе мы не видим отложенный эффект.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как оцениваешь отложенный эффект канала — особенно для недвижимости?</div>
+        <div class="qa-answer">
+          <p>«В недвижимости путь от первого контакта с рекламой до звонка может занимать от 2 недель до нескольких месяцев. Если мы смотрим конверсии только за 7 дней — мы видим лишь малую часть картины.</p>
+          <p>Для оценки отложенного эффекта использую несколько подходов:</p>
+          <ul>
+            <li><strong>Когортный анализ:</strong> группирую пользователей по дате первого контакта и смотрю, сколько конвертировались за 30/60/90 дней. Это позволяет сравнивать каналы «честно», с учётом того, что медийка работает дольше.</li>
+            <li><strong>Post-view атрибуция:</strong> фиксирую конверсии пользователей, которые видели рекламу, но не кликали. Для верхнеуровневых каналов (медийка, охватный таргет) это критично.</li>
+            <li><strong>Расширенные окна атрибуции:</strong> в трекерах настраиваю window 30–90 дней, а не стандартные 7.</li>
+          </ul>
+          <p>Главный вывод, который я всегда объясняю внутри команды: если мы не видим конверсии в короткое окно — это не значит, что канал не работает. Нужно ждать и смотреть когорты.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">🔍 Блок 4: Яндекс Директ</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Какие стратегии в Директе ты использовала? Когда автоматические, когда ручные?</div>
+        <div class="qa-answer">
+          <p>«В последние годы основная работа — с автоматическими стратегиями. Ручное управление ставками использую редко — в основном для тестирования или в случаях, когда объём конверсий слишком мал для обучения алгоритма.</p>
+          <p><strong>Максимум конверсий без ограничений</strong> — использую на старте кампании, чтобы дать алгоритму собрать данные. Период обучения — 2–3 недели, CPA в это время может быть нестабильным.</p>
+          <p><strong>Оптимизация конверсий с целевым CPA</strong> — основная стратегия, когда есть понимание приемлемой стоимости лида. Важное условие: минимум 10–20 конверсий в неделю, иначе алгоритм «голодает» и работает нестабильно.</p>
+          <p><strong>ДРР</strong> — применяю, когда есть данные о доходе с конверсии (например, при работе с e-com или когда ценность лида передаётся в Метрику).</p>
+          <p>Главный принцип: качество цели критично. Если в Метрике как «конверсия» настроено «открытие любой страницы» — алгоритм оптимизирует под мусор. Для ЦИАН цель должна быть: звонок (через колтрекинг с postback) или заполнение формы.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Что такое ЕПК и как с ней работать?</div>
+        <div class="qa-answer">
+          <p>«ЕПК — Единая Перформанс Кампания — это тип кампании в Директе, который объединяет поиск и РСЯ в одной сущности. Алгоритм сам определяет, где выгоднее показывать рекламу, и распределяет бюджет между плейсментами автоматически.</p>
+          <p><strong>Как работает:</strong> ты создаёшь одну кампанию, задаёшь цель (например, «звонок»), стратегию (Максимум конверсий / Целевой CPA), бюджет. Внутри можешь добавить несколько групп объявлений с разными аудиториями или ключевыми словами. Директ сам решает, показывать на поиске или в РСЯ.</p>
+          <p><strong>Плюсы:</strong> не надо вручную распределять бюджет, алгоритм оптимизирует сразу по двум каналам.</p>
+          <p><strong>Минусы:</strong> меньше прозрачности — иногда непонятно, куда именно идёт бюджет. Если хочешь строгого разделения (например, только поиск) — ЕПК не подходит, нужны отдельные кампании.</p>
+          <p><strong>Когда использовать ЕПК:</strong> когда основная цель — конверсии, есть достаточный объём данных, и нет строгих требований к плейсментам.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как работала с аудиториями в Директе — ретаргетинг, look-alike?</div>
+        <div class="qa-answer">
+          <p>«Несколько инструментов в зависимости от задачи:</p>
+          <p><strong>Сегменты Метрики</strong> — самый мощный инструмент. Создаю сегменты по поведению: «посетил страницу новостройки, провёл > 60 сек, не заполнил форму». Показываю рекламу именно этим людям. Это высокоточный ретаргетинг.</p>
+          <p><strong>Аудитории из Яндекс.Аудиторий</strong> — загружала базы телефонов из CRM для двух целей: исключить уже конвертировавшихся (чтобы не тратить бюджет) и построить look-alike от реальных клиентов.</p>
+          <p><strong>Look-alike</strong> — Яндекс строит похожих пользователей на основе загруженной базы или сегмента Метрики. Для хорошего LAL нужна seed-аудитория от 1000 человек. Чем больше — тем лучше качество модели.</p>
+          <p>Для ЦИАН особенно ценно: сегментировать по типу интереса (смотрел новостройки vs аренда), по времени последнего визита (горячие < 7 дней, тёплые 7–30, холодные > 30) и ставить разные ставки для каждого сегмента.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Расскажи про смарт-баннеры. Когда их используешь?</div>
+        <div class="qa-answer">
+          <p>«Смарт-баннеры — динамический формат ретаргетинга на основе фида. Ты загружаешь фид с объектами (для ЦИАН — база объявлений), Директ автоматически генерирует баннеры с теми объявлениями, которые просматривал конкретный пользователь.</p>
+          <p><strong>Когда использую:</strong> для ретаргетинга пользователей, которые смотрели конкретные объекты. Это персонализированный месседж — «та квартира в Хамовниках ещё доступна». Гораздо эффективнее, чем общий баннер.</p>
+          <p><strong>Ключевые настройки:</strong> фильтры по фиду (только новостройки, только объекты до 10 млн, конкретный район), аудитория ретаргетинга (кто смотрел, кто добавил в избранное), окно ретаргетинга.</p>
+          <p><strong>Важно:</strong> смарт-баннеры работают только в РСЯ — не на поиске. Качество фида критично: устаревшие объявления или битые ссылки — и кампания работает плохо.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">📱 Блок 5: VK Ads и таргет</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Через какой кабинет работала с рекламой ВКонтакте — старый или VK Ads? Какая разница?</div>
+        <div class="qa-answer">
+          <p>«Работала с обоими. Старый кабинет ВКонтакте и myTarget — до 2023 года, сейчас — VK Ads как основная платформа.</p>
+          <p><strong>Что изменилось в VK Ads:</strong> новая архитектура кампаний (кампания → группа → объявление, как в Facebook Ads), новые цели (конверсии на сайте, установки приложений с оптимизацией под события), автоматические стратегии (оптимизация по CPA вместо ручных ставок), расширенные плейсменты (VK Клипы, RuStore, поиск ВКонтакте).</p>
+          <p><strong>myTarget</strong> как отдельная платформа технически существует, но уже не развивается — VK Group перенаправила ресурсы в VK Ads. Весь активный инвентарь Одноклассников, VK и партнёрской сети теперь доступен через VK Ads.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Какие плейсменты тестировала и какие показали результат?</div>
+        <div class="qa-answer">
+          <p>«Из опыта — лента ВКонтакте даёт стабильный объём при приемлемом CPC для конверсионных кампаний. Одноклассники показывают хорошие результаты для аудитории 35+ в регионах — менее конкурентная среда, ниже CPC.</p>
+          <p>VK Клипы — экспериментальный формат, хорошо работает для охватных задач и видео-креативов, но конверсия ниже. Правило: если нет качественного вертикального видео — лучше не запускать, текстово-баннерные форматы там не работают.</p>
+          <p>Для мобильных кампаний ключевой плейсмент — партнёрская сеть VK (in-app) + RuStore. Там можно достичь CPI ниже, чем в ленте.</p>
+          <p>Поисковый таргетинг ВКонтакте — новый инструмент, тестировала в 2024–2025. Горячий трафик по интентным запросам, но объём пока ниже, чем в Директе.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как настраивала ретаргетинг в соцсетях — по пикселю, базам CRM, LAL?</div>
+        <div class="qa-answer">
+          <p>«Обычно использую все три в связке:</p>
+          <p><strong>Пиксель</strong> — базовый инструмент. Устанавливаю на сайт, настраиваю события (просмотр карточки, добавление в избранное, звонок). Создаю аудитории на основе этих событий с разными временными окнами: 7/30/90 дней.</p>
+          <p><strong>Базы CRM</strong> — загружаю телефоны или email. Использую для двух задач: исключить уже конвертированных (чтобы не тратить бюджет зря) и построить look-alike от реальных клиентов.</p>
+          <p><strong>Look-alike</strong> — строю от самых качественных клиентов (не от всех конверсий, а от тех, кто дошёл до сделки). Seed-аудитория минимум 1000 человек. Размер LAL выбираю под задачу: узкий (1–3%) для высокой точности, широкий (5–10%) для объёма.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">🧪 Блок 6: A/B тесты</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Расскажи про конкретный A/B тест, который ты инициировала.</div>
+        <div class="qa-answer">
+          <p>«В Т-Банке при запуске партнёрской программы Путешествий нам нужно было найти оптимальную ставку вознаграждения для партнёров. Ставка влияла на два показателя: мотивацию партнёра (выше ставка = больше трафика) и экономику продукта (выше ставка = выше CPA).</p>
+          <p><strong>Гипотеза:</strong> повышение ставки на X% увеличит объём трафика от партнёров более чем на X% — то есть ставка эластична вниз.</p>
+          <p><strong>Что тестировали:</strong> две группы партнёров получили разные условия вознаграждения при идентичных остальных параметрах (гео, целевая аудитория, креативы).</p>
+          <p><strong>Метрика успеха:</strong> объём целевых конверсий (install → регистрация) при заданном CPA.</p>
+          <p><strong>Срок:</strong> 4 недели (достаточно для накопления статистически значимого объёма).</p>
+          <p><strong>Результат:</strong> подтвердили, что вариант с повышенной ставкой даёт больший объём при приемлемом итоговом CPA. Масштабировали на всю партнёрскую программу.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как определяешь статистическую значимость результата теста?</div>
+        <div class="qa-answer">
+          <p>«Статистическая значимость — это уверенность в том, что разница в результатах — не случайность. Стандартный порог: p-value < 0.05, что означает 95% уверенности.</p>
+          <p>Простым языком: если ты запустила два варианта объявления и вариант A показал CTR 2%, а вариант B — 2.5%, это ещё не победа B. Надо собрать достаточно данных, чтобы исключить случайность.</p>
+          <p>Для расчёта использую онлайн-калькуляторы — Evan Miller Statistical Significance Calculator или AB Testguide. Ввожу: количество посетителей/конверсий в каждом варианте — получаю p-value.</p>
+          <p>Практическое правило: минимум 100 конверсий на вариант. Если меньше — выводы ненадёжны. Особенно это критично в перформанс-маркетинге, где событий мало (например, заявка на ипотеку).»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">🏠 Блок 7: ЦИАН, CJM и рынок</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как понимаешь разницу между продвижением для B2B и B2C в недвижимости?</div>
+        <div class="qa-answer">
+          <p>«В ЦИАН две принципиально разные аудитории:</p>
+          <p><strong>B2C — частные покупатели и арендаторы.</strong> Длинный эмоциональный цикл принятия решения. Реклама работает на формирование намерения и возврат к ЦИАН как платформе. KPI — установка приложения, регистрация, звонок агенту. Каналы: контекст по интентным запросам, UAC для мобайла, ретаргетинг по просмотренным объектам.</p>
+          <p><strong>B2B — агентства и застройщики.</strong> Аудитория профессиональная, принимает решение рационально. Нужно показать ЦИАН как инструмент для бизнеса. KPI — регистрация агентства, загрузка объявлений, подписка. Каналы: таргет по профессиям и интересам (агентства недвижимости), контекст по профессиональным запросам, email-маркетинг.</p>
+          <p>Рекламные кампании для B2C и B2B разделяются полностью — разная аудитория, разные посадочные, разные KPI.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Какой, по-твоему, CJM у клиента ЦИАН?</div>
+        <div class="qa-answer">
+          <p>«Путь типичного покупателя жилья через ЦИАН состоит из нескольких этапов с длинным временным горизонтом:</p>
+          <p><strong>1. Осознание потребности.</strong> Человек понимает, что хочет сменить жильё. Начинает читать статьи, смотреть YouTube. ЦИАН может появляться на этом этапе через медийную рекламу и контент.</p>
+          <p><strong>2. Активный поиск.</strong> Вводит запросы «купить квартиру Москва», устанавливает приложение. Здесь работает контекстная реклама и UAC.</p>
+          <p><strong>3. Сравнение.</strong> Многократно возвращается на ЦИАН, добавляет в избранное. Здесь ключевой инструмент — ретаргетинг, желательно динамический (смарт-баннеры с теми объектами, которые смотрел).</p>
+          <p><strong>4. Звонок</strong> — ключевая конверсия для ЦИАН. Фиксируется колтрекингом. По данным ЦИАН, 80% конверсий не с первого визита, полная картина — к 27-му дню.</p>
+          <p><strong>5. Сделка</strong> — офлайн. Возможность ЦИАН — ипотечные продукты.</p>
+          <p>Важный вывод: окно атрибуции должно быть минимум 30 дней, ретаргетинг — минимум 60 дней.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как бы ты выстраивала окно ретаргетинга для ЦИАН с длинным циклом?</div>
+        <div class="qa-answer">
+          <p>«Для недвижимости стандартные 7-дневные окна — это только начало. Я бы строила многослойный ретаргетинг:</p>
+          <p><strong>7 дней — горячий сегмент.</strong> Смотрел конкретный объект, не позвонил. Максимальная ставка. Сообщение: персонализированный показ тех же объектов («Ещё доступно»).</p>
+          <p><strong>7–30 дней — тёплый сегмент.</strong> Был на сайте, интересовался, но пропал. Средняя ставка. Сообщение: похожие объекты, новые предложения в интересующем районе.</p>
+          <p><strong>30–90 дней — холодный сегмент.</strong> Давно был. Низкая ставка. Сообщение: ЦИАН как бренд, напоминание о платформе, новые функции.</p>
+          <p><strong>Конвертировавшиеся — исключить.</strong> Чтобы не тратить бюджет на тех, кто уже позвонил.</p>
+          <p>Важно: для каждого сегмента — отдельная группа объявлений с разными ставками и разными посылами. Единый месседж для всех — это потеря эффективности.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">📞 Блок 8: Колтрекинг и фиды</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как работала с колтрекингом? Есть ли опыт настройки постбэков?</div>
+        <div class="qa-answer">
+          <p>«Да, есть опыт с нескольких сторон. В MGCOM мы работали с клиентами, для которых звонок был ключевой конверсией — в первую очередь Медси. Там использовался динамический колтрекинг с передачей события «звонок» в Метрику через postback-интеграцию между системой колтрекинга (Calltouch) и рекламными кабинетами.</p>
+          <p>Что важно было настроить правильно: передача в кабинет только «целевых» звонков (длительность > определённого порога, не повторные), чтобы алгоритм не обучался на мусоре.</p>
+          <p>В Digital-spirit я также настраиваю postback-интеграции — это передача данных о конверсиях от трекера (Appsflyer, Adjust) в рекламные кабинеты. Тот же принцип: передать в кабинет только верифицированное, качественное событие.</p>
+          <p>Для ЦИАН это особенно актуально: звонок — главная конверсия, и без грамотно настроенного postback алгоритм Директа или VK Ads не может оптимизироваться корректно.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Работала ли с фидами? Что делала, если фид ломался?</div>
+        <div class="qa-answer">
+          <p>«Да, работала с фидами в нескольких контекстах. В Спортмастере — контроль актуальности фидов для CPA-партнёров и динамической рекламы был одной из моих задач. В Digital-spirit работаю с фидами для клиентов с каталогами (Lamoda, Joom).</p>
+          <p>Что важно при работе с фидами: актуальность данных (цена, наличие), полнота обязательных атрибутов (фото, название, URL), корректность ссылок, частота обновления.</p>
+          <p>Если фид ломается: первый сигнал — резкое падение охвата смарт-баннеров или динамических объявлений. Мои действия: проверяю дату последнего обновления фида → валидирую структуру файла (в Директе есть встроенный валидатор) → если нашла ошибку — эскалирую в техническую команду с конкретным описанием → на время ремонта запускаю статические объявления как запасной вариант, чтобы не потерять охват.»</p>
+        </div>
+      </div>
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin:32px 0 12px">🎯 Блок 9: Сложные ситуационные вопросы</div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как приоритизируешь задачи, если бизнес давит, агентство не успевает, а бюджет горит?</div>
+        <div class="qa-answer">
+          <p>«Такие ситуации бывают, и важно сохранять структуру мышления, а не паниковать.</p>
+          <p><strong>Шаг 1: Оцени, что горит по-настоящему.</strong> «Бизнес давит» — это срочно или важно? Дедлайн сегодня или «хотелось бы быстро»? Разница огромная.</p>
+          <p><strong>Шаг 2: Стабилизируй текущее.</strong> Если бюджет «горит» — убедись, что работающие кампании не остановились и ключевые KPI держатся. Это приоритет.</p>
+          <p><strong>Шаг 3: Коммуникация с агентством.</strong> Честно скажи: «У нас дедлайн X. Что реально сделать к нему? Что переносим?» Лучше договориться о реалистичном плане, чем ждать невозможного.</p>
+          <p><strong>Шаг 4: Коммуникация с бизнесом.</strong> Дай реалистичный прогноз: «К пятнице будет готово это и это. Остальное — на следующей неделе. Вот почему.» Неопределённость хуже честного «нет».</p>
+          <p><strong>Шаг 5: Документируй.</strong> Если решение принималось под давлением — зафикси, что именно сделали и почему. Это защита от «а почему не так».»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Расскажи о ситуации, когда что-то пошло не так в кампании. Что делала?</div>
+        <div class="qa-answer">
+          <p>«В работе с несколькими кампаниями одновременно проблемы неизбежны — важно, как ты на них реагируешь.</p>
+          <p>Пример: в Digital-spirit у одного из клиентов резко вырос CPL в партнёрской программе — в полтора раза за неделю. Первое, что сделала — изолировала проблему: посмотрела, какой именно партнёр или источник дал рост. Оказалось, один из новых партнёров начал гнать некачественный трафик — высокий CTR, но короткие сессии и нецелевые звонки.</p>
+          <p>Действия: временно приостановила партнёра, запросила разбор у него, провела аудит трафика. Параллельно увеличила бюджет на проверенных партнёров, чтобы не упасть по объёму. По итогу — партнёр получил предупреждение, сбалансировала источники трафика. CPL вернулся к норме за 10 дней.</p>
+          <p>Главный урок: проблемы надо изолировать, а не паниковать по всему кабинету сразу.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Как ты развиваешься профессионально? Что изучаешь сейчас?</div>
+        <div class="qa-answer">
+          <p>«Я системно слежу за изменениями на рынке: читаю блоги Яндекс Директа, VK Ads, новости от трекеров (Appsflyer, Adjust). Слежу за кейсами в сфере — в том числе изучила кейс ЦИАН по ретаргетингу мобильных приложений через Яндекс.</p>
+          <p>Сейчас дополнительно прохожу курс по нейросетям от BONNIE & SLIDE — хочу понять, как ИИ-инструменты можно применять в маркетинге: генерация креативов, анализ данных, автоматизация отчётности.</p>
+          <p>В профессиональном плане хочу развиваться в сторону более стратегических задач — планирование performance-стратегии на уровне продукта, работа с атрибуцией и инкрементальностью.»</p>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQa(this)">
+        <div class="qa-question"><div class="qa-q-icon">Q</div>Почему ты хочешь работать в ЦИАН?</div>
+        <div class="qa-answer">
+          <p>«Несколько причин, и они конкретные, не общие:</p>
+          <p>Первое — масштаб и сложность продукта. 19 миллионов пользователей в месяц, длинный цикл атрибуции, сложная воронка с колтрекингом, мобайлом и фидами — это именно та среда, где я хочу работать и расти. Не просто «запускать кампании», а выстраивать систему.</p>
+          <p>Второе — совпадение моего опыта с задачами. Агентства, CPA, мобайл, антифрод, фиды — это моя специализация. Я не буду учиться с нуля, я смогу сразу быть полезной.</p>
+          <p>Третье — рынок недвижимости интересен именно нестандартной аналитикой: пост-вью, когортный анализ, отложенные конверсии. Это сложнее, чем e-com с простым атрибутом «купил», и поэтому интереснее.»</p>
+        </div>
+      </div>
+
+      <div class="callout good" style="margin-top:40px">
+        <div class="callout-title">🎯 Финальный совет перед собеседованием</div>
+        <p>Прокрути весь материал ещё раз. Ответь вслух на 5–7 вопросов из блока 17 — именно вслух, это другой навык, чем читать. Запомни 3 ключевых кейса из раздела 15. Подготовь 3–4 вопроса Ивану из раздела 16. И помни: ты идёшь как сильный кандидат с 9+ годами опыта — держись уверенно.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // THEME
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    document.querySelector('.theme-btn').textContent = current === 'dark' ? '🌙 Тема' : '☀️ Тема';
+  }
+
+  // SCROLL TO
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ACCORDION
+  function toggleAcc(header) {
+    const item = header.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open', !isOpen);
+  }
+
+  // Q&A
+  function toggleQa(block) {
+    block.classList.toggle('open');
+  }
+
+  // PROGRESS BAR + SCROLLSPY
+  const sections = document.querySelectorAll('.section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.round((scrollTop / docHeight) * 100);
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('progress-text').textContent = progress + '%';
+  }
+
+  function updateScrollspy() {
+    const scrollPos = window.scrollY + 100;
+    let current = '';
+    sections.forEach(section => {
+      if (section.offsetTop <= scrollPos) {
+        current = section.id;
+      }
+    });
+    navItems.forEach(item => {
+      const fn = item.getAttribute('onclick') || '';
+      if (fn.includes(`'${current}'`)) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    updateProgress();
+    updateScrollspy();
+  });
+
+  // Open first Q&A by default
+  document.addEventListener('DOMContentLoaded', () => {
+    updateProgress();
+  });
+</script>
+</body>
+</html>
